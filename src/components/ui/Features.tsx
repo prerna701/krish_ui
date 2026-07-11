@@ -23,12 +23,12 @@ const Features: React.FC = () => {
     ];
 
     return (
-        <section className="py-40 bg-background-dark relative overflow-hidden">
+        <section className="py-20 bg-[#0D1023] relative overflow-hidden">
             {/* Subtle background glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
 
             <div className="max-w-[1400px] mx-auto px-10 relative z-10">
-                <div className="flex flex-col items-center mb-24 text-center">
+                <div className="flex flex-col items-center mb-12 text-center">
                     <span className="text-primary tracking-[0.6em] uppercase text-[10px] font-bold mb-4">Unrivaled Excellence</span>
                     <h3 className="text-3xl md:text-5xl font-aurum font-light text-white tracking-wide">The Pillars of Aurum</h3>
                 </div>

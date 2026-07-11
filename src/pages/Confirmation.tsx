@@ -1,23 +1,35 @@
 import React, { useState } from 'react';
-import type { Treatment } from '../data/treatmentsData';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { treatmentsData } from '../data/treatmentsData';
+import { useAppContext } from '../context/AppContext';
+import { useSEO } from '../hooks/useSEO';
 
-interface BookingConfirmationProps {
-    userData: { name: string; phone: string; email?: string } | null;
-    treatment: Treatment | null;
-    onBackToHome: () => void;
-}
+const Confirmation: React.FC = () => {
+    const navigate = useNavigate();
+    const location = useLocation();
+    const { userData } = useAppContext();
 
-const BookingConfirmation: React.FC<BookingConfirmationProps> = ({ userData, treatment, onBackToHome }) => {
+    // Get treatmentId from navigation state
+    const treatmentId = (location.state as any)?.treatmentId;
+    const treatment = treatmentId ? treatmentsData[treatmentId] : null;
+
     const [showReceipt, setShowReceipt] = useState(false);
+
+    useSEO({
+        title: 'Booking Confirmed',
+        description: 'Your ritual has been secured at Krishi Skin Clinic'
+    });
+
+    const onBackToHome = () => navigate('/');
 
     const bookingId = "AUR-" + Math.random().toString(36).substr(2, 6).toUpperCase();
 
     return (
-        <div className="bg-[#0D0B08] text-white h-screen flex flex-col font-sans overflow-hidden selection:bg-primary/30 relative">
-            
+        <div className="bg-[#0D1023] text-white h-screen flex flex-col font-sans overflow-hidden selection:bg-primary/30 relative">
+
             {/* Extremely Compact Header */}
-            <header className="flex items-center bg-[#0D0B08] p-3 border-b border-white/5 h-14 shrink-0 px-6">
-                <button 
+            <header className="flex items-center bg-[#0D1023] p-3 border-b border-white/5 h-14 shrink-0 px-6">
+                <button
                     onClick={onBackToHome}
                     className="text-white flex items-center justify-center transition-all hover:text-primary p-1.5 rounded-full border border-white/5"
                 >
@@ -32,7 +44,7 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({ userData, tre
             </header>
 
             <main className="flex-1 flex flex-col p-4 md:p-6 lg:p-10 gap-4 items-center min-h-0 overflow-hidden relative">
-                
+
                 {/* 1. Success Message (Horizontal & Slim) */}
                 <div className="flex flex-row items-center gap-6 shrink-0 animate-in fade-in slide-in-from-top-4 duration-1000">
                     <div className="relative">
@@ -53,13 +65,13 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({ userData, tre
 
                 {/* 2. Dashboard with Large Map */}
                 <div className="w-full max-w-6xl flex-1 flex flex-col md:flex-row gap-4 min-h-0 overflow-hidden">
-                    
+
                     {/* Left: Summary Cards (Date, Time, Service) */}
                     <div className="w-full md:w-80 flex flex-col gap-3 shrink-0">
                         {/* Service Card */}
                         <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 flex items-center gap-4 shadow-xl">
-                            <img 
-                                src={treatment?.image || "https://lh3.googleusercontent.com/aida-public/AB6AXuCzWJdTZ_bVFDrTjpIFGp4T6UAgR8OBmBBda03bJSvKybhdQW5Plb0TogTckPmzr6Naf5LHYP82d8xOdK9kylcTGqes2tpMW3rB5I441V8myTPWBYzYtzWa9fjgP8Yfzu_5xVpnyxxBAj9AAfd2gwFqESsPig28WE_a9OpELmHCp4h1qCo-KBueGT1uUwx8u6y0j2cvq_-8SFqHSAqDY0yYdl0KPNMx0-F1cHgJkAUnGEipOW9c8eWG3j7Yn3v9RJR4vwTLHFA_o24R"} 
+                            <img
+                                src={treatment?.image || "https://lh3.googleusercontent.com/aida-public/AB6AXuCzWJdTZ_bVFDrTjpIFGp4T6UAgR8OBmBBda03bJSvKybhdQW5Plb0TogTckPmzr6Naf5LHYP82d8xOdK9kylcTGqes2tpMW3rB5I441V8myTPWBYzYtzWa9fjgP8Yfzu_5xVpnyxxBAj9AAfd2gwFqESsPig28WE_a9OpELmHCp4h1qCo-KBueGT1uUwx8u6y0j2cvq_-8SFqHSAqDY0yYdl0KPNMx0-F1cHgJkAUnGEipOW9c8eWG3j7Yn3v9RJR4vwTLHFA_o24R"}
                                 alt="Service"
                                 className="size-12 rounded-xl object-cover grayscale"
                             />
@@ -80,9 +92,9 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({ userData, tre
                                 <p className="text-white font-bold text-[9px] uppercase tracking-widest font-aurum">2:30 PM</p>
                             </div>
                         </div>
-                        
+
                         {/* Download Receipt Card */}
-                        <button 
+                        <button
                             onClick={() => setShowReceipt(true)}
                             className="bg-primary/10 border border-primary/20 rounded-2xl p-4 flex items-center justify-between group hover:bg-primary transition-all duration-500 hover:text-[#0D0B08]"
                         >
@@ -98,8 +110,8 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({ userData, tre
 
                     {/* Right: Large Map Section */}
                     <div className="flex-1 bg-white/[0.03] border border-white/10 rounded-[2.5rem] overflow-hidden relative group shadow-2xl min-h-0">
-                        <img 
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2IiEowLfd7RvZVULdu9j0wsX4a6f-xwenFo9f58x8YZTQfeuEUOPWm75N1rARHAMpr7Hc35vJINIhCYjJ0P6FxQwCS5wbt7k9oP87tzTCki13fmk342bd106cSNtzdF_rEYr4TlNc9UytPY9NNhwt8X-IhLE-kxmkQ6rYl4WT2CkRtX6TmqK4GQJF_UGb2eOnlPmo80-xUx8T3MwOcv4ijnIv7jv-JvG4MrQFqkaH3cRUbeddXuRVVaueRKx1DZZOxInRgekmEFYF" 
+                        <img
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2IiEowLfd7RvZVULdu9j0wsX4a6f-xwenFo9f58x8YZTQfeuEUOPWm75N1rARHAMpr7Hc35vJINIhCYjJ0P6FxQwCS5wbt7k9oP87tzTCki13fmk342bd106cSNtzdF_rEYr4TlNc9UytPY9NNhwt8X-IhLE-kxmkQ6rYl4WT2CkRtX6TmqK4GQJF_UGb2eOnlPmo80-xUx8T3MwOcv4ijnIv7jv-JvG4MrQFqkaH3cRUbeddXuRVVaueRKx1DZZOxInRgekmEFYF"
                             alt="Map"
                             className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000 group-hover:scale-105"
                         />
@@ -120,13 +132,13 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({ userData, tre
             {/* Bottom Toolbar - Relocated Buttons */}
             <div className="bg-[#14120F] border-t border-white/10 p-4 md:p-6 px-10 shrink-0 flex items-center justify-between h-24 md:h-28 z-40">
                 <div className="flex gap-4 w-full max-w-5xl mx-auto">
-                    <button className="flex-1 border border-white/10 hover:bg-white/5 text-white/40 hover:text-white font-aurum font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-3 active:scale-95 uppercase tracking-[0.2em] text-[9px]">
+                    <button className="flex-1 btn-85 flex items-center justify-center gap-3">
                         <span className="material-symbols-outlined text-lg">calendar_add_on</span>
                         <span>Calendar</span>
                     </button>
-                    <button 
+                    <button
                         onClick={onBackToHome}
-                        className="flex-1 border border-white/10 hover:bg-white/5 text-white/40 hover:text-white font-aurum font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-3 active:scale-95 uppercase tracking-[0.2em] text-[9px]"
+                        className="flex-1 btn-85 flex items-center justify-center gap-3"
                     >
                         <span className="material-symbols-outlined text-lg">home</span>
                         <span>Home</span>
@@ -139,13 +151,13 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({ userData, tre
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 animate-in fade-in duration-500">
                     <div className="absolute inset-0 bg-[#0D0B08]/90 backdrop-blur-lg" onClick={() => setShowReceipt(false)}></div>
                     <div className="relative bg-[#1A1712] border border-white/10 w-full max-w-md rounded-[3rem] p-10 md:p-14 shadow-4xl animate-in zoom-in-95 duration-500">
-                        <button 
+                        <button
                             onClick={() => setShowReceipt(false)}
                             className="absolute top-8 right-8 text-white/20 hover:text-white transition-colors"
                         >
                             <span className="material-symbols-outlined text-2xl">close</span>
                         </button>
-                        
+
                         <div className="text-center space-y-8">
                             <div className="space-y-2">
                                 <h1 className="text-3xl font-aurum font-bold tracking-[0.2em] text-primary">AURUM</h1>
@@ -184,7 +196,7 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({ userData, tre
                             </div>
 
                             <div className="h-px w-full bg-white/10"></div>
-                            
+
                             <div className="pt-4 flex flex-col items-center gap-4">
                                 <div className="size-24 border border-white/10 p-2 rounded-2xl bg-white/[0.02]">
                                     {/* Mock QR Code */}
@@ -194,8 +206,8 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({ userData, tre
                                         ))}
                                     </div>
                                 </div>
-                                <button 
-                                    className="w-full h-14 bg-primary text-[#0D0B08] rounded-xl font-aurum font-bold text-xs uppercase tracking-widest active:scale-95 transition-all shadow-xl shadow-primary/20"
+                                <button
+                                    className="btn-85 w-full"
                                     onClick={() => window.print()}
                                 >
                                     Print Receipt
@@ -225,4 +237,4 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({ userData, tre
     );
 };
 
-export default BookingConfirmation;
+export default Confirmation;

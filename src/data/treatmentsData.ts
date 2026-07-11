@@ -10,6 +10,7 @@ export interface Treatment {
     process: { title: string; description: string }[];
     benefits: { title: string; description: string; icon: string }[];
     aftercare: string[];
+    results: { label: string; before: string; after: string }[];
 }
 
 
@@ -39,6 +40,10 @@ export const treatmentsData: Record<string, Treatment> = {
             "Drink plenty of water to assist detoxification.",
             "Do not apply heavy makeup for at least 12 hours.",
             "Use a high-quality SPF 50+ the following morning."
+        ],
+        results: [
+            { label: "Golden Glow Case #1", before: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=500&q=80", after: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500&q=80" },
+            { label: "Golden Glow Case #2", before: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=500&q=80", after: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=500&q=80" }
         ]
     },
     "acne-treatment": {
@@ -66,6 +71,10 @@ export const treatmentsData: Record<string, Treatment> = {
             "Avoid touching or picking at the skin.",
             "Apply the prescribed topical treatment nightly.",
             "Keep pillowcases fresh and clean."
+        ],
+        results: [
+            { label: "Acne Clear Case #1", before: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=80", after: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500&q=80" },
+            { label: "Acne Clear Case #2", before: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&q=80", after: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=500&q=80" }
         ]
     },
     "hydra-facials": {
@@ -93,6 +102,9 @@ export const treatmentsData: Record<string, Treatment> = {
             "Avoid hot saunas or steam rooms.",
             "Use a broad-spectrum SPF daily.",
             "Discontinue active acids for 48 hours."
+        ],
+        results: [
+            { label: "Hydra Glow Case #1", before: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=500&q=80", after: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&q=80" }
         ]
     },
     "hyperpigmentation": {
@@ -120,6 +132,9 @@ export const treatmentsData: Record<string, Treatment> = {
             "Reapply SPF every 2 hours.",
             "Use the prescribed melanin inhibitors.",
             "Avoid heat sources for 24 hours."
+        ],
+        results: [
+            { label: "Luminous Tone Case #1", before: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=500&q=80", after: "https://images.unsplash.com/photo-1614735241165-6756e1df61ab?w=500&q=80" }
         ]
     }
 };

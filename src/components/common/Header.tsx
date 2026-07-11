@@ -1,28 +1,26 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-interface HeaderProps {
-    onNavigate?: (path: string, treatmentId?: string) => void;
-}
-
-const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
+const Header: React.FC = () => {
     const [isDropdownOpen, setIsDropdownOpen] = useState<'collections' | 'treatments' | null>(null);
+    const navigate = useNavigate();
 
     const navLinks = [
         { name: 'Shop All', href: '#', type: 'link' },
-        { 
-            name: 'Collections', 
+        {
+            name: 'Collections',
             id: 'collections',
             items: ['Celestial Gold', 'Lunar Essence', 'Solar Radiance']
         },
         {
             name: 'Skin Treatments',
             id: 'treatments',
-            path: 'treatments-list',
+            path: '/treatments',
             items: [
-                { name: 'Korean Facials', path: 'skin-treatments', id: 'korean-facials' },
-                { name: 'Acne Treatment', path: 'skin-treatments', id: 'acne-treatment' },
-                { name: 'Hydra Facials', path: 'skin-treatments', id: 'hydra-facials' },
-                { name: 'Hyperpigmentation', path: 'skin-treatments', id: 'hyperpigmentation' }
+                { name: 'Korean Facials', path: '/treatment/korean-facials', id: 'korean-facials' },
+                { name: 'Acne Treatment', path: '/treatment/acne-treatment', id: 'acne-treatment' },
+                { name: 'Hydra Facials', path: '/treatment/hydra-facials', id: 'hydra-facials' },
+                { name: 'Hyperpigmentation', path: '/treatment/hyperpigmentation', id: 'hyperpigmentation' }
             ]
         },
 
@@ -30,43 +28,43 @@ const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
         { name: 'About', href: '#', type: 'link' },
     ];
 
-    const handleNavigation = (path: string, treatmentId?: string) => {
-        if (onNavigate && path !== '#') {
-            onNavigate(path, treatmentId);
+    const handleNavigation = (path: string) => {
+        if (path !== '#') {
+            navigate(path);
             setIsDropdownOpen(null);
         }
     };
 
     return (
-        <header className="fixed top-0 left-0 w-full h-24 z-50 bg-[#0A0A0A] border-b border-white/5 transition-all duration-300 shadow-2xl">
+        <header className="fixed top-0 left-0 w-full h-24 z-50 bg-[#0D1023] border-b border-white/5 transition-all duration-300 shadow-2xl">
             <div className="max-w-[1400px] 2xl:max-w-[1600px] mx-auto px-10 h-24 flex items-center justify-between">
-                
+
                 {/* Logo Section (Left on Mobile, Center on Desktop) */}
-                <div 
-                    onClick={() => handleNavigation('home')}
+                <div
+                    onClick={() => handleNavigation('/')}
                     className="flex flex-col items-center flex-none cursor-pointer group"
                 >
                     <h1 className="text-2xl md:text-3xl font-nanito font-light tracking-[0.1em] text-primary transition-all group-hover:tracking-[0.5em] duration-500">
                         DRoyalCore
                     </h1>
-                  
+
                 </div>
 
                 {/* Center Navigation */}
                 <nav className="hidden lg:flex items-center gap-12 flex-1 justify-center ml-12">
                     {navLinks.map((link) => (
-                        <div 
-                            key={link.name} 
+                        <div
+                            key={link.name}
                             className="relative group h-24 flex items-center"
                             onMouseEnter={() => link.id && setIsDropdownOpen(link.id as any)}
                             onMouseLeave={() => setIsDropdownOpen(null)}
                         >
-                            <a 
-                                href={link.href || '#'} 
-                                onClick={(e) => { 
-                                    e.preventDefault(); 
+                            <a
+                                href={link.href || '#'}
+                                onClick={(e) => {
+                                    e.preventDefault();
                                     if (link.path) handleNavigation(link.path);
-                                    else if (!link.id && link.href) handleNavigation(link.href); 
+                                    else if (!link.id && link.href) handleNavigation(link.href);
                                 }}
                                 className="text-[10px] 2xl:text-[11px] uppercase tracking-[0.3em] font-sans font-medium hover:text-primary transition-colors flex items-center gap-2"
                             >
@@ -74,14 +72,14 @@ const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
                                 {link.name}
                                 {link.id && <span className="material-symbols-outlined text-sm leading-none opacity-40">expand_more</span>}
                             </a>
-                            
+
                             {link.id && isDropdownOpen === link.id && (
                                 <div className="absolute top-[100%] left-1/2 -translate-x-1/2 w-64 bg-background-dark/95 border border-white/10 shadow-3xl py-8 animate-in fade-in slide-in-from-top-2 duration-300 backdrop-blur-md">
                                     <div className="space-y-2">
                                         {link.items?.map((item: any) => (
-                                            <button 
-                                                key={typeof item === 'string' ? item : item.name} 
-                                                onClick={() => handleNavigation(typeof item === 'string' ? '#' : item.path, typeof item === 'string' ? undefined : item.id)}
+                                            <button
+                                                key={typeof item === 'string' ? item : item.name}
+                                                onClick={() => handleNavigation(typeof item === 'string' ? '#' : item.path)}
                                                 className="w-full text-left px-10 py-3 text-[9px] uppercase tracking-[0.4em] text-white/40 hover:bg-primary/5 hover:text-primary transition-all border-l-2 border-transparent hover:border-primary"
                                             >
                                                 {typeof item === 'string' ? item : item.name}
