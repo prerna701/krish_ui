@@ -14,11 +14,10 @@ export default {
         "primary-light": "#E5C158",
         "primary-dark": "#B38F2D",
         "background-light": "#fdfcfb",
-        "background-dark": "#0A0A0A", // Ebony
-        "ebony": "#0A0A0A",
+        "background-dark": "#0D1023", // Deep Navy - canonical dark surface
+        "cream": "#FAF4E4", // canonical light surface + light-on-dark text
       },
       fontFamily: {
-        "aurum": ["Playfair Display", "serif"],
         "sans": ["Inter", "sans-serif"]
       },
       borderRadius: {

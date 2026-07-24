@@ -63,8 +63,8 @@ const SkinTreatment: React.FC = memo(() => {
 
     if (step === 0) {
         return (
-            <div className="bg-[#0D1023] text-white h-screen flex flex-col font-sans selection:bg-primary/30 overflow-hidden relative">
-                <header className="flex items-center bg-[#0D1023] p-3 border-b border-white/5 h-14 shrink-0 px-6">
+            <div className="bg-background-dark text-white h-screen flex flex-col selection:bg-primary/30 overflow-hidden relative">
+                <header className="flex items-center bg-background-dark p-3 border-b border-white/5 h-14 shrink-0 px-6">
                     <button
                         onClick={handleBack}
                         className="text-white flex items-center justify-center transition-all hover:text-primary p-1.5 rounded-full border border-white/5"
@@ -72,20 +72,20 @@ const SkinTreatment: React.FC = memo(() => {
                         <span className="material-symbols-outlined text-lg">arrow_back</span>
                     </button>
                     <div className="flex-1 flex justify-center">
-                        <h1 className="text-[10px] font-bold tracking-[0.4em] uppercase text-[#D3A121]">
+                        <h1 className="text-[10px] font-bold tracking-[0.4em] uppercase text-primary">
                             {ui.headerSubtitle} <span className="text-white/20 font-light ml-1">{ui.headerMain}</span>
                         </h1>
                     </div>
                     <div className="w-8"></div>
                 </header>
 
-                <main className="flex-1 flex flex-col min-h-0 overflow-hidden relative bg-[#0D1023] p-3 md:p-5">
+                <main className="flex-1 flex flex-col min-h-0 overflow-hidden relative bg-background-dark p-3 md:p-5">
                     <div className="mb-4 shrink-0 flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-4 px-2">
                         <div className="space-y-2 lg:space-y-4">
-                            <span className="text-[#D3A121] text-[10px] 2xl:text-xs font-bold uppercase tracking-[0.6em] block">{treatment.subtitle}</span>
+                            <span className="text-primary text-[10px] 2xl:text-xs font-bold uppercase tracking-[0.6em] block">{treatment.subtitle}</span>
                             <h2 className="text-3xl md:text-5xl 2xl:text-6xl font-bold leading-tight tracking-tight">{treatment.title}</h2>
                         </div>
-                        <div className="2xl:w-1/3 border-l-2 border-[#D3A121]/40 pl-4">
+                        <div className="2xl:w-1/3 border-l-2 border-primary/40 pl-4">
                             <p className="text-white/80 text-[10px] 2xl:text-xs leading-relaxed tracking-wide italic">
                                 {treatment.about}
                             </p>
@@ -99,7 +99,7 @@ const SkinTreatment: React.FC = memo(() => {
                             <SidebarButton icon="medical_information" label={ui.sidebar.aftercare} onClick={() => navigateToSubPage('aftercare')} />
                             <SidebarButton icon="gallery_thumbnail" label={ui.sidebar.results} onClick={() => navigateToSubPage('results')} />
 
-                            <div className="hidden lg:block mt-auto rounded-2xl overflow-hidden shadow-inner border border-[#4e4400]/10 aspect-[4/3]">
+                            <div className="hidden lg:block mt-auto rounded-2xl overflow-hidden shadow-inner border border-primary-dark/10 aspect-[4/3]">
                                 <img
                                     src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop"
                                     alt="Spa ambiance"
@@ -108,26 +108,26 @@ const SkinTreatment: React.FC = memo(() => {
                             </div>
                         </div>
 
-                        <div className="flex-1 bg-[#FAF4E4] text-[#1a1a1a] p-4 lg:p-6 overflow-y-auto custom-scrollbar lg:rounded-l-[2rem]">
+                        <div className="flex-1 bg-cream text-slate-900 p-4 lg:p-6 overflow-y-auto custom-scrollbar lg:rounded-l-[2rem]">
                             <div className="w-full h-full flex flex-col items-center justify-center animate-in fade-in duration-1000 p-8">
                                 <div className="flex flex-col items-center gap-8 max-w-lg text-center">
                                     <div className="flex items-center gap-4">
-                                        <div className="h-px w-8 bg-[#D3A121]/40"></div>
-                                        <span className="text-[#D3A121] text-[10px] font-bold uppercase tracking-[0.6em]">{ui.dashboard.badge}</span>
-                                        <div className="h-px w-8 bg-[#D3A121]/40"></div>
+                                        <div className="h-px w-8 bg-primary/40"></div>
+                                        <span className="text-primary text-[10px] font-bold uppercase tracking-[0.6em]">{ui.dashboard.badge}</span>
+                                        <div className="h-px w-8 bg-primary/40"></div>
                                     </div>
 
                                     <div className="space-y-4">
-                                        <h3 className="text-[#4e4400] font-bold text-3xl md:text-5xl tracking-tight leading-tight">
-                                            {ui.dashboard.titlePrefix} <span className="text-[#D3A121] italic">{ui.dashboard.titleSuffix}</span>
+                                        <h3 className="text-primary-dark font-bold text-3xl md:text-5xl tracking-tight leading-tight">
+                                            {ui.dashboard.titlePrefix} <span className="text-primary italic">{ui.dashboard.titleSuffix}</span>
                                         </h3>
-                                        <p className="text-[#4e4400]/60 text-sm md:text-base font-light tracking-wide leading-relaxed">
+                                        <p className="text-primary-dark/60 text-sm md:text-base font-light tracking-wide leading-relaxed">
                                             {ui.dashboard.description(treatment.title)}
                                         </p>
                                     </div>
 
                                     <div className="relative group">
-                                        <div className="absolute -inset-1 bg-gradient-to-r from-[#D3A121] to-[#FEDB37] rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                                        <div className="absolute -inset-1 bg-gradient-to-r from-primary to-[#FEDB37] rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
                                         <button
                                             onClick={() => navigateToSubPage('results')}
                                             className="relative btn-85 px-12 py-4"
@@ -137,7 +137,7 @@ const SkinTreatment: React.FC = memo(() => {
                                         </button>
                                     </div>
 
-                                    <p className="text-[#4e4400]/30 text-[9px] uppercase tracking-[0.4em] font-medium border-t border-[#4e4400]/10 pt-6 w-full">
+                                    <p className="text-primary-dark/30 text-[9px] uppercase tracking-[0.4em] font-medium border-t border-primary-dark/10 pt-6 w-full">
                                         {ui.dashboard.verification}
                                     </p>
                                 </div>
@@ -151,7 +151,7 @@ const SkinTreatment: React.FC = memo(() => {
                         <div className="flex flex-col">
                             <span className="text-white/40 text-[10px] uppercase tracking-[0.5em] font-bold mb-1">{ui.footer.durationPrefix} {treatment.duration}</span>
                             <div className="flex items-baseline gap-2">
-                                <span className="text-[#D3A121] font-bold text-sm">$</span>
+                                <span className="text-primary font-bold text-sm">$</span>
                                 <span className="text-white text-5xl font-bold tracking-tighter">{treatment.price}</span>
                             </div>
                         </div>
@@ -166,8 +166,8 @@ const SkinTreatment: React.FC = memo(() => {
     }
 
     return (
-        <div className="bg-[#0D1023] text-white h-screen flex flex-col font-sans selection:bg-primary/30 overflow-hidden">
-            <header className="flex items-center bg-[#0D1023] p-3 border-b border-white/5 h-14 shrink-0 px-6">
+        <div className="bg-background-dark text-white h-screen flex flex-col selection:bg-primary/30 overflow-hidden">
+            <header className="flex items-center bg-background-dark p-3 border-b border-white/5 h-14 shrink-0 px-6">
                 <button
                     onClick={handleBack}
                     className="text-white flex items-center justify-center transition-all hover:text-primary p-1.5 rounded-full border border-white/5"
@@ -175,7 +175,7 @@ const SkinTreatment: React.FC = memo(() => {
                     <span className="material-symbols-outlined text-lg">arrow_back</span>
                 </button>
                 <div className="flex-1 flex justify-center">
-                    <h1 className="text-[10px] font-aurum font-bold tracking-[0.4em] uppercase text-primary">
+                    <h1 className="text-[10px] font-bold tracking-[0.4em] uppercase text-primary">
                         {bUi.headerPrefix} <span className="text-white/20 font-light ml-1">{step === 1 ? bUi.headerBooking : bUi.headerDetails}</span>
                     </h1>
                 </div>
@@ -188,7 +188,7 @@ const SkinTreatment: React.FC = memo(() => {
                     <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0D0B08] via-transparent to-transparent"></div>
                     <div className="absolute bottom-0 left-0 p-6 lg:p-10 space-y-2 z-10 w-full">
                         <span className="text-primary text-[9px] font-bold uppercase tracking-[0.4em]">{treatment.subtitle}</span>
-                        <h2 className={`font-aurum font-bold leading-tight transition-all duration-700 ${step === 2 ? 'text-sm' : 'text-2xl md:text-4xl'}`}>{treatment.title}</h2>
+                        <h2 className={`font-bold leading-tight transition-all duration-700 ${step === 2 ? 'text-sm' : 'text-2xl md:text-4xl'}`}>{treatment.title}</h2>
                     </div>
                 </div>
 
@@ -200,7 +200,7 @@ const SkinTreatment: React.FC = memo(() => {
                                 <div className="flex-1 bg-[#232323] rounded-3xl p-6 border border-white/10 flex flex-col justify-center min-h-0 shadow-2xl">
                                     <div className="flex items-center justify-between mb-4 shrink-0">
                                         <button className="hover:text-primary transition-all p-1.5"><span className="material-symbols-outlined text-base">chevron_left</span></button>
-                                        <p className="text-white text-[10px] font-aurum font-bold uppercase tracking-[0.3em]">{bUi.steps.date.monthYear}</p>
+                                        <p className="text-white text-[10px] font-bold uppercase tracking-[0.3em]">{bUi.steps.date.monthYear}</p>
                                         <button className="hover:text-primary transition-all p-1.5"><span className="material-symbols-outlined text-base">chevron_right</span></button>
                                     </div>
                                     <div className="grid grid-cols-7 gap-1 text-center text-[9px]">
@@ -247,7 +247,7 @@ const SkinTreatment: React.FC = memo(() => {
                         <div className="flex-1 flex flex-col max-w-xl mx-auto items-center justify-center animate-in fade-in slide-in-from-right-1 duration-700">
                             <div className="w-full space-y-6">
                                 <div className="text-center space-y-2">
-                                    <h3 className="text-3xl font-aurum font-bold text-white tracking-tight">{bUi.steps.personal.title}</h3>
+                                    <h3 className="text-3xl font-bold text-white tracking-tight">{bUi.steps.personal.title}</h3>
                                     <p className="text-white/40 text-[10px] uppercase tracking-[0.4em]">{bUi.steps.personal.subtitle}</p>
                                 </div>
 
@@ -275,7 +275,7 @@ const SkinTreatment: React.FC = memo(() => {
                         <span className="text-[8px] text-white/30 uppercase tracking-[0.4em] mb-1 font-bold">{bUi.footer.summary}</span>
                         <div className="flex items-baseline gap-2">
                             <span className="text-primary text-sm font-bold">$</span>
-                            <span className="text-3xl md:text-5xl font-aurum font-bold text-white tracking-tighter">{treatment.price}</span>
+                            <span className="text-3xl md:text-5xl font-bold text-white tracking-tighter">{treatment.price}</span>
                         </div>
                     </div>
                     <button
@@ -296,7 +296,7 @@ const SkinTreatment: React.FC = memo(() => {
 const SidebarButton = memo(({ icon, label, onClick }: { icon: string, label: string, onClick: () => void }) => (
     <button
         onClick={onClick}
-        className="p-4 rounded-xl text-left font-bold transition-all flex items-center gap-3 text-[#4e4400]/70 hover:bg-[#FAF4E4]/50 hover:text-[#4e4400]"
+        className="p-4 rounded-xl text-left font-bold transition-all flex items-center gap-3 text-primary-dark/70 hover:bg-cream/50 hover:text-primary-dark"
     >
         <span className="material-symbols-outlined">{icon}</span>
         {label}
@@ -305,7 +305,7 @@ const SidebarButton = memo(({ icon, label, onClick }: { icon: string, label: str
 
 const StepBadge = memo(({ number, label }: { number: string, label: string }) => (
     <div className="flex items-center gap-3 mb-4 shrink-0">
-        <span className="text-primary font-aurum font-bold text-sm">{number}</span>
+        <span className="text-primary font-bold text-sm">{number}</span>
         <h3 className="text-white/40 text-[9px] font-bold tracking-[0.2em] uppercase">{label}</h3>
         <div className="h-px flex-1 bg-white/5"></div>
     </div>
@@ -322,7 +322,7 @@ const InputField = memo(({ label, optional, value, onChange, placeholder, type =
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder={placeholder}
-            className="w-full bg-white/[0.05] border border-white/10 rounded-xl px-5 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/40 transition-all font-sans text-xs"
+            className="w-full bg-white/[0.05] border border-white/10 rounded-xl px-5 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/40 transition-all text-xs"
         />
     </div>
 ));

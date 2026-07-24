@@ -11,53 +11,57 @@ const TreatmentsPreview: React.FC<TreatmentsPreviewProps> = ({ onSelect, onViewA
     const treatments = Object.values(treatmentsData || {}).filter(t => t && t.id);
 
     return (
-        <section className="py-24 bg-[#0D1023] relative">
+        <section className="relative overflow-hidden bg-[#050403] py-28">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_18%,rgba(212,175,55,0.16),transparent_24%),radial-gradient(circle_at_82%_78%,rgba(125,78,24,0.24),transparent_30%),linear-gradient(180deg,#050403_0%,#0b0704_52%,#050403_100%)]" />
+            <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(120deg,rgba(255,214,106,0.08)_0_1px,transparent_1px_32px)]" />
             <div className="max-w-[1400px] 2xl:max-w-[1600px] mx-auto px-6 md:px-10 relative z-10">
                 {/* Section Header */}
-                <div className="text-center mb-16 space-y-4">
+                <div className="mx-auto mb-20 max-w-4xl text-center space-y-5">
                     <div className="flex items-center justify-center gap-4">
-                        <div className="h-px w-12 bg-[#D4AF37]/30"></div>
-                        <span className="text-[#D4AF37] tracking-[0.8em] uppercase text-[10px] font-bold">The Collection</span>
-                        <div className="h-px w-12 bg-[#D4AF37]/30"></div>
+                        <div className="h-px w-16 bg-gradient-to-r from-transparent to-primary/45"></div>
+                        <span className="text-primary tracking-[0.65em] uppercase text-[10px] font-bold">The Collection</span>
+                        <div className="h-px w-16 bg-gradient-to-l from-transparent to-primary/45"></div>
                     </div>
-                    <h2 className="text-4xl md:text-6xl font-aurum font-bold text-white tracking-tight">
-                        Signature <span className="text-[#D4AF37] italic">Treatments</span>
+                    <h2 className="font-serif text-5xl md:text-7xl font-semibold text-white tracking-normal leading-none">
+                        Signature <span className="text-primary italic">Treatments</span>
                     </h2>
-                    <p className="text-white/40 text-[10px] md:text-sm font-sans tracking-[0.2em] md:tracking-widest max-w-xl mx-auto uppercase">
+                    <p className="text-white/55 text-[11px] md:text-sm tracking-[0.22em] md:tracking-[0.3em] max-w-2xl mx-auto uppercase leading-7">
                         A clinical gallery of cellular rejuvenation Rituals
                     </p>
                 </div>
 
                 {/* Treatment Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 2xl:gap-16">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 md:gap-8 2xl:gap-10">
                     {treatments.map((treatment) => (
                         <div
                             key={treatment.id}
                             onClick={() => onSelect(treatment.id)}
-                            className="group flex flex-col gap-6 cursor-pointer"
+                            className="group flex cursor-pointer flex-col gap-5"
                         >
                             {/* Heading - Outside and Top */}
-                            <h4 className="text-white text-xl 2xl:text-2xl font-aurum font-bold tracking-tight text-center group-hover:text-[#D4AF37] transition-colors duration-500">
+                            <h4 className="min-h-[3.5rem] text-center font-serif text-2xl font-semibold leading-tight text-white/90 transition-colors duration-500 group-hover:text-primary 2xl:text-3xl">
                                 {treatment.title}
                             </h4>
 
                             {/* Inner Image Container with Border */}
-                            <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden border-2 border-white/5 group-hover:border-[#D4AF37]/40 transition-all duration-700 shadow-2xl bg-black/40">
+                            <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-primary/20 bg-[#090704] p-2 shadow-[0_24px_70px_rgba(0,0,0,0.38)] transition-all duration-700 group-hover:-translate-y-1 group-hover:border-primary/50 group-hover:shadow-[0_30px_85px_rgba(212,175,55,0.16)]">
+                                <div className="absolute inset-2 z-10 rounded-lg border border-primary/10 pointer-events-none" />
                                 <img
                                     src={treatment.image}
                                     alt={treatment.title}
-                                    className="w-full h-full object-cover opacity-100 transform scale-100 group-hover:scale-105 transition-all duration-700"
+                                    className="h-full w-full rounded-lg object-cover opacity-90 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
                                 />
 
                                 {/* Hover Overlay */}
-                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6 z-40">
-                                    <div className="bg-[#D4AF37] text-black px-6 py-3 rounded-full font-bold text-xs uppercase tracking-widest shadow-[0_0_30px_rgba(212,175,55,0.3)] transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                                <div className="absolute inset-2 z-40 flex items-end justify-center rounded-lg bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                                    <div className="flex items-center gap-2 bg-primary px-5 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#120d04] shadow-[0_0_30px_rgba(212,175,55,0.28)] transition-all duration-500 translate-y-4 group-hover:translate-y-0">
                                         Explore Ritual
+                                        <span className="material-symbols-outlined text-base">east</span>
                                     </div>
                                 </div>
 
                                 {/* Subtle inner shadow for depth */}
-                                <div className="absolute inset-0 shadow-[inset_0_0_40px_rgba(0,0,0,0.5)] pointer-events-none"></div>
+                                <div className="absolute inset-2 rounded-lg shadow-[inset_0_0_46px_rgba(0,0,0,0.58)] pointer-events-none"></div>
                             </div>
                         </div>
                     ))}
@@ -71,16 +75,12 @@ const TreatmentsPreview: React.FC<TreatmentsPreviewProps> = ({ onSelect, onViewA
                             e.stopPropagation();
                             onViewAll();
                         }}
-                        className="group relative px-10 py-4 bg-transparent border border-[#D4AF37]/30 hover:border-[#D4AF37] text-[#D4AF37] rounded-full transition-all duration-500 overflow-hidden"
+                        className="group relative overflow-hidden border border-primary/35 bg-primary/5 px-9 py-4 text-primary shadow-[0_20px_55px_rgba(0,0,0,0.28)] transition-all duration-500 hover:-translate-y-0.5 hover:border-primary hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary/80 focus:ring-offset-4 focus:ring-offset-[#050403]"
                     >
-                        <span className="relative z-10 font-bold tracking-widest text-sm flex items-center gap-3">
+                        <span className="relative z-10 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] transition-colors duration-500 group-hover:text-[#120d04]">
                             VIEW ALL RITUALS
                             <span className="material-symbols-outlined transition-transform group-hover:translate-x-1">east</span>
                         </span>
-                        <div className="absolute inset-0 bg-[#D4AF37] translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-                        <style>{`
-                            button:hover span { color: black !important; }
-                        `}</style>
                     </button>
                 </div>
             </div>

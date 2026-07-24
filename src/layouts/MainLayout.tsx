@@ -9,7 +9,7 @@ const MainLayout: React.FC = () => {
     const [isContactOpen, setIsContactOpen] = useState(false);
 
     return (
-        <div className="dark bg-[#0D1023] selection:bg-primary/30 selection:text-white min-h-screen">
+        <div className="dark bg-background-dark selection:bg-primary/30 selection:text-white min-h-screen">
             <Header />
             <main>
                 <Outlet />

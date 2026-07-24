@@ -48,10 +48,10 @@ const TreatmentSubPageLayout: React.FC<TreatmentSubPageLayoutProps> = memo(({
 
     if (!treatment) {
         return (
-            <div className="min-h-screen flex items-center justify-center text-white bg-[#0D1023]">
+            <div className="min-h-screen flex items-center justify-center text-white bg-background-dark">
                 <div className="text-center space-y-4">
-                    <h2 className="text-2xl font-bold font-aurum">Ritual Not Found</h2>
-                    <button onClick={() => navigate('/treatments')} className="text-[#D3A121] uppercase tracking-widest text-xs font-bold hover:underline">
+                    <h2 className="text-2xl font-bold">Ritual Not Found</h2>
+                    <button onClick={() => navigate('/treatments')} className="text-primary uppercase tracking-widest text-xs font-bold hover:underline">
                         Return to Rituals
                     </button>
                 </div>
@@ -60,12 +60,12 @@ const TreatmentSubPageLayout: React.FC<TreatmentSubPageLayoutProps> = memo(({
     }
 
     return (
-        <div className="bg-[#FAF4E4] min-h-screen font-sans selection:bg-primary/30">
+        <div className="bg-cream min-h-screen selection:bg-primary/30">
             {/* Standardized Header */}
-            <header className="fixed top-0 left-0 right-0 z-50 bg-[#0D1023] h-16 flex items-center px-6 border-b border-white/5 shadow-2xl backdrop-blur-md bg-opacity-95">
+            <header className="fixed top-0 left-0 right-0 z-50 bg-background-dark h-16 flex items-center px-6 border-b border-white/5 shadow-2xl backdrop-blur-md bg-opacity-95">
                 <button
                     onClick={handleBack}
-                    className="text-white flex items-center gap-2 hover:text-[#D3A121] transition-all group"
+                    className="text-white flex items-center gap-2 hover:text-primary transition-all group"
                 >
                     <span className="material-symbols-outlined group-hover:-translate-x-1 transition-transform">arrow_back</span>
                     <span className="text-[10px] font-bold uppercase tracking-widest">Return to {treatment.title}</span>
@@ -76,13 +76,13 @@ const TreatmentSubPageLayout: React.FC<TreatmentSubPageLayoutProps> = memo(({
                 {/* Standardized Header Section */}
                 <div className="text-center mb-16 space-y-6 animate-fade-in-up">
                     <div className="flex items-center justify-center gap-4">
-                        <div className="h-px w-12 bg-[#D3A121]/20"></div>
-                        <span className="text-[#D3A121] tracking-[0.8em] uppercase text-[10px] font-bold">{subtitle}</span>
-                        <div className="h-px w-12 bg-[#D3A121]/20"></div>
+                        <div className="h-px w-12 bg-primary/20"></div>
+                        <span className="text-primary tracking-[0.8em] uppercase text-[10px] font-bold">{subtitle}</span>
+                        <div className="h-px w-12 bg-primary/20"></div>
                     </div>
                     <h1 className="text-4xl md:text-7xl font-bold text-[#1a1a1a] tracking-tight leading-tight">
                         {title.split(' ').map((word, i) => (
-                            <span key={i} className={i === title.split(' ').length - 1 ? "text-[#D3A121] italic" : ""}>
+                            <span key={i} className={i === title.split(' ').length - 1 ? "text-primary italic" : ""}>
                                 {word}{" "}
                             </span>
                         ))}

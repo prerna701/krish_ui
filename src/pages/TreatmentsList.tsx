@@ -13,7 +13,7 @@ const TreatmentsList: React.FC = () => {
     });
 
     return (
-        <div className="relative min-h-screen lg:h-screen w-full bg-[#0D1023] overflow-y-auto lg:overflow-hidden font-sans flex flex-col pt-0 pb-12">
+        <div className="relative min-h-screen lg:h-screen w-full bg-background-dark overflow-y-auto lg:overflow-hidden flex flex-col pt-0 pb-12">
 
             {/* Minimal Background Decor */}
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
@@ -27,7 +27,7 @@ const TreatmentsList: React.FC = () => {
                         <span className="text-primary text-[10px] 2xl:text-xs font-bold tracking-[0.6em] uppercase transition-all duration-700">The Collection</span>
                         <span className="h-px w-12 bg-primary/40 text-transparent"></span>
                     </div>
-                    <h1 className="text-white text-5xl md:text-7xl font-aurum font-bold leading-tight tracking-tight max-w-4xl mx-auto">
+                    <h1 className="text-white text-5xl md:text-7xl font-bold leading-tight tracking-tight max-w-4xl mx-auto">
                         Signature <span className="text-primary italic">Treatments</span>
                     </h1>
                     <p className="text-white/40 text-[10px] md:text-sm font-light uppercase tracking-[0.4em] max-w-2xl mx-auto leading-relaxed">
@@ -74,10 +74,10 @@ const TreatmentsList: React.FC = () => {
                                     {/* Glossy highlight */}
                                     <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
 
-                                    <span className="text-white/90 tracking-[0.4em] text-[8px] 2xl:text-[9px] font-bold uppercase mb-1.5 block font-sans drop-shadow-md">
+                                    <span className="text-white/90 tracking-[0.4em] text-[8px] 2xl:text-[9px] font-bold uppercase mb-1.5 block drop-shadow-md">
                                         {treatment.subtitle}
                                     </span>
-                                    <h4 className="text-white text-xl 2xl:text-2xl font-aurum font-bold mb-2 tracking-tight transition-colors drop-shadow-xl">
+                                    <h4 className="text-white text-xl 2xl:text-2xl font-bold mb-2 tracking-tight transition-colors drop-shadow-xl">
                                         {treatment.title}
                                     </h4>
 
@@ -88,7 +88,7 @@ const TreatmentsList: React.FC = () => {
                                     <div className="flex items-center justify-between pt-4 border-t border-white/20">
                                         <div>
                                             <span className="text-white/80 text-[9px] 2xl:text-[10px] uppercase tracking-widest block mb-1 font-bold">Pricing</span>
-                                            <span className="text-white text-base 2xl:text-lg font-aurum font-bold flex items-center gap-1">
+                                            <span className="text-white text-base 2xl:text-lg font-bold flex items-center gap-1">
                                                 <span className="text-white/90 text-sm 2xl:text-base">$</span>{treatment.price}
                                             </span>
                                         </div>

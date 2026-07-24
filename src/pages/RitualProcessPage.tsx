@@ -19,11 +19,11 @@ const RitualProcessPage: React.FC = memo(() => {
                 {treatment.process.map((item, idx) => (
                     <div
                         key={idx}
-                        className="group flex flex-col md:flex-row gap-8 items-center bg-white p-8 md:p-12 rounded-[2.5rem] border border-[#D3A121]/10 hover:border-[#D3A121]/30 transition-all duration-700 shadow-[0_10px_40px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_80px_rgba(211,161,33,0.1)]"
+                        className="group flex flex-col md:flex-row gap-8 items-center bg-white p-8 md:p-12 rounded-[2.5rem] border border-primary/10 hover:border-primary/30 transition-all duration-700 shadow-[0_10px_40px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_80px_rgba(211,161,33,0.1)]"
                     >
                         <div className="w-full md:w-1/2 space-y-6">
                             <div className="flex items-center gap-4">
-                                <div className="size-14 rounded-full bg-[#D3A121]/10 flex items-center justify-center font-bold text-lg text-[#D3A121] group-hover:bg-[#D3A121] group-hover:text-black transition-all duration-500">
+                                <div className="size-14 rounded-full bg-primary/10 flex items-center justify-center font-bold text-lg text-primary group-hover:bg-primary group-hover:text-black transition-all duration-500">
                                     {String(idx + 1).padStart(2, '0')}
                                 </div>
                                 <h2 className="text-2xl md:text-3xl font-bold text-[#1a1a1a] tracking-tight">{item.title}</h2>
@@ -31,14 +31,14 @@ const RitualProcessPage: React.FC = memo(() => {
                             <p className="text-[#1a1a1a]/70 text-base md:text-lg leading-relaxed font-light">
                                 {item.description}
                             </p>
-                            <div className="pt-4 border-t border-[#D3A121]/10">
+                            <div className="pt-4 border-t border-primary/10">
                                 <ul className="grid grid-cols-1 gap-3">
                                     <li className="flex items-center gap-3 text-[11px] md:text-xs text-[#1a1a1a]/50 uppercase tracking-widest font-bold">
-                                        <span className="size-1.5 rounded-full bg-[#D3A121]"></span>
+                                        <span className="size-1.5 rounded-full bg-primary"></span>
                                         Scientific Application
                                     </li>
                                     <li className="flex items-center gap-3 text-[11px] md:text-xs text-[#1a1a1a]/50 uppercase tracking-widest font-bold">
-                                        <span className="size-1.5 rounded-full bg-[#D3A121]"></span>
+                                        <span className="size-1.5 rounded-full bg-primary"></span>
                                         Advanced Skin Technology
                                     </li>
                                 </ul>
@@ -50,7 +50,7 @@ const RitualProcessPage: React.FC = memo(() => {
                                 alt={item.title}
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
                             />
-                            <div className="absolute inset-0 bg-[#D3A121]/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                            <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
                         </div>
                     </div>
                 ))}

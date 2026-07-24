@@ -5,20 +5,20 @@ const AboutUsSection: React.FC = memo(() => {
     const { aboutSection } = UI_STRINGS;
 
     return (
-        <section className="bg-[#FDFBF0] py-24 px-6 overflow-hidden">
+        <section className="bg-cream py-24 px-6 overflow-hidden">
             <div className="max-w-7xl mx-auto flex flex-col lg:flex-row-reverse items-center gap-20">
 
                 {/* Right Side: Text Content */}
                 <div className="w-full lg:w-1/2 space-y-10 animate-fade-in-right">
                     <div className="space-y-3">
-                        <span className="text-[#D4AF37] text-xs font-bold uppercase tracking-[4px] block">
+                        <span className="text-primary text-xs font-bold uppercase tracking-[4px] block">
                             {aboutSection.tagline}
                         </span>
-                        <h2 className="text-[#020617] text-4xl md:text-6xl font-serif font-bold leading-tight relative">
+                        <h2 className="text-slate-950 text-4xl md:text-6xl font-bold leading-tight relative">
                             {aboutSection.titlePrefix} <br />
-                            <span className="text-[#D4AF37] italic">{aboutSection.titleSuffix}</span>
+                            <span className="text-primary italic">{aboutSection.titleSuffix}</span>
                             {/* Golden Underline Accent */}
-                            <span className="block w-24 h-1 bg-[#D4AF37] mt-6 rounded-full"></span>
+                            <span className="block w-24 h-1 bg-primary mt-6 rounded-full"></span>
                         </h2>
                     </div>
 
@@ -29,7 +29,7 @@ const AboutUsSection: React.FC = memo(() => {
                     </div>
 
                     {/* Premium Button */}
-                    <button className="group relative inline-flex items-center px-12 py-5 bg-[#020617] text-[#white] font-bold uppercase tracking-[3px] text-[10px] rounded-full overflow-hidden transition-all hover:pr-14 shadow-2xl hover:bg-[#D4AF37] hover:text-[#020617]">
+                    <button className="group relative inline-flex items-center px-12 py-5 bg-slate-950 text-white font-bold uppercase tracking-[3px] text-[10px] rounded-full overflow-hidden transition-all hover:pr-14 shadow-2xl hover:bg-primary hover:text-slate-950">
                         <span className="relative z-10">{aboutSection.buttonText}</span>
                         <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -79,10 +79,10 @@ const AboutUsSection: React.FC = memo(() => {
                         </div>
 
                         {/* Experience Badge */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 md:w-52 md:h-52 bg-[#020617] rounded-full border-[6px] border-[#FDFBF0] flex flex-col items-center justify-center text-center shadow-[0_20px_60px_rgba(0,0,0,0.3)] z-50">
-                            <div className="absolute inset-0 rounded-full border border-[#D4AF37]/30 animate-ping"></div>
-                            <span className="text-[#D4AF37] text-4xl md:text-6xl font-serif font-bold relative z-10">{aboutSection.badge}</span>
-                            <span className="text-[#F5F5DC] text-[9px] md:text-[11px] uppercase tracking-[3px] font-bold relative z-10 leading-tight">
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 md:w-52 md:h-52 bg-slate-950 rounded-full border-[6px] border-cream flex flex-col items-center justify-center text-center shadow-[0_20px_60px_rgba(0,0,0,0.3)] z-50">
+                            <div className="absolute inset-0 rounded-full border border-primary/30 animate-ping"></div>
+                            <span className="text-primary text-4xl md:text-6xl font-bold relative z-10">{aboutSection.badge}</span>
+                            <span className="text-cream text-[9px] md:text-[11px] uppercase tracking-[3px] font-bold relative z-10 leading-tight">
                                 {aboutSection.badgeLabel.split(' ').join(' <br /> ')}
                             </span>
                         </div>

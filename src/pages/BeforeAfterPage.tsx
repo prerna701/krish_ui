@@ -19,18 +19,18 @@ const BeforeAfterPage: React.FC = memo(() => {
     }, [filter]);
 
     return (
-        <section className="min-h-screen bg-[#FAF4E4] pt-32 pb-24 font-sans selection:bg-primary/30">
+        <section className="min-h-screen bg-cream pt-32 pb-24 selection:bg-primary/30">
             {/* Standardized Header */}
-            <header className="fixed top-0 left-0 right-0 z-50 bg-[#0D1023] h-16 flex items-center px-6 border-b border-white/5 shadow-2xl backdrop-blur-md bg-opacity-95">
+            <header className="fixed top-0 left-0 right-0 z-50 bg-background-dark h-16 flex items-center px-6 border-b border-white/5 shadow-2xl backdrop-blur-md bg-opacity-95">
                 <button
                     onClick={() => navigate(-1)}
-                    className="text-white flex items-center gap-2 hover:text-[#D3A121] transition-all group"
+                    className="text-white flex items-center gap-2 hover:text-primary transition-all group"
                 >
                     <span className="material-symbols-outlined group-hover:-translate-x-1 transition-transform">arrow_back</span>
                     <span className="text-[10px] font-bold uppercase tracking-widest">Return to Rituals</span>
                 </button>
                 <div className="flex-1 flex justify-center hidden md:flex">
-                    <h1 className="text-[10px] font-bold tracking-[0.4em] uppercase text-[#D3A121]">
+                    <h1 className="text-[10px] font-bold tracking-[0.4em] uppercase text-primary">
                         CLINICAL <span className="text-white/20 font-light ml-1">CASE STUDIES</span>
                     </h1>
                 </div>
@@ -41,12 +41,12 @@ const BeforeAfterPage: React.FC = memo(() => {
                 {/* Header Information */}
                 <div className="text-center mb-20 space-y-6 animate-fade-in-up">
                     <div className="flex items-center justify-center gap-4">
-                        <div className="h-px w-12 bg-[#D3A121]/20"></div>
-                        <span className="text-[#D3A121] tracking-[0.8em] uppercase text-[10px] font-bold">The Evidence</span>
-                        <div className="h-px w-12 bg-[#D3A121]/20"></div>
+                        <div className="h-px w-12 bg-primary/20"></div>
+                        <span className="text-primary tracking-[0.8em] uppercase text-[10px] font-bold">The Evidence</span>
+                        <div className="h-px w-12 bg-primary/20"></div>
                     </div>
                     <h1 className="text-4xl md:text-7xl font-bold text-[#1a1a1a] tracking-tight leading-tight">
-                        Real Skin <span className="text-[#D3A121] italic">Transformations</span>
+                        Real Skin <span className="text-primary italic">Transformations</span>
                     </h1>
 
                     {/* Filter Dropdown */}
@@ -56,14 +56,14 @@ const BeforeAfterPage: React.FC = memo(() => {
                             <select
                                 value={filter}
                                 onChange={(e) => setFilter(e.target.value)}
-                                className="w-full bg-white border-2 border-[#D3A121]/20 rounded-2xl px-6 py-4 text-[#1a1a1a] font-bold appearance-none cursor-pointer focus:outline-none focus:border-[#D3A121] transition-all shadow-lg text-sm"
+                                className="w-full bg-white border-2 border-primary/20 rounded-2xl px-6 py-4 text-[#1a1a1a] font-bold appearance-none cursor-pointer focus:outline-none focus:border-primary transition-all shadow-lg text-sm"
                             >
                                 <option value="all">View All Global Results</option>
                                 {globalResultsData.map(group => (
                                     <option key={group.id} value={group.id}>{group.name}</option>
                                 ))}
                             </select>
-                            <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-[#D3A121]">
+                            <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-primary">
                                 <span className="material-symbols-outlined">expand_more</span>
                             </div>
                         </div>
@@ -77,8 +77,8 @@ const BeforeAfterPage: React.FC = memo(() => {
                             {/* Category Title Row */}
                             <div className="flex items-center gap-6 mb-12">
                                 <h2 className="text-2xl md:text-3xl font-bold text-[#1a1a1a] whitespace-nowrap tracking-tight">{category.name}</h2>
-                                <div className="h-px flex-1 bg-gradient-to-r from-[#D3A121]/40 to-transparent"></div>
-                                <span className="text-[#D3A121] text-[10px] font-bold uppercase tracking-[0.3em] hidden sm:block">
+                                <div className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent"></div>
+                                <span className="text-primary text-[10px] font-bold uppercase tracking-[0.3em] hidden sm:block">
                                     {category.results.length} Cases Documented
                                 </span>
                             </div>
@@ -88,9 +88,9 @@ const BeforeAfterPage: React.FC = memo(() => {
                                 {category.results.map((item, idx) => (
                                     <div
                                         key={idx}
-                                        className="group bg-white p-6 rounded-[2.5rem] border border-[#D3A121]/10 hover:border-[#D3A121]/40 transition-all duration-700 shadow-[0_10px_40px_rgba(0,0,0,0.02)] hover:shadow-[0_30px_80px_rgba(211,161,33,0.1)]"
+                                        className="group bg-white p-6 rounded-[2.5rem] border border-primary/10 hover:border-primary/40 transition-all duration-700 shadow-[0_10px_40px_rgba(0,0,0,0.02)] hover:shadow-[0_30px_80px_rgba(211,161,33,0.1)]"
                                     >
-                                        <p className="text-center font-bold text-xs uppercase tracking-[0.2em] mb-6 text-[#1a1a1a]/70 group-hover:text-[#D3A121] transition-colors">
+                                        <p className="text-center font-bold text-xs uppercase tracking-[0.2em] mb-6 text-[#1a1a1a]/70 group-hover:text-primary transition-colors">
                                             {item.label}
                                         </p>
 
@@ -108,7 +108,7 @@ const BeforeAfterPage: React.FC = memo(() => {
                                             </div>
 
                                             {/* Vertical Divider */}
-                                            <div className="w-px bg-[#D3A121]/10 my-4"></div>
+                                            <div className="w-px bg-primary/10 my-4"></div>
 
                                             {/* After */}
                                             <div className="flex-1 relative rounded-2xl overflow-hidden aspect-[4/5]">
@@ -117,7 +117,7 @@ const BeforeAfterPage: React.FC = memo(() => {
                                                     alt={`${item.label} after`}
                                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
                                                 />
-                                                <div className="absolute top-3 right-3 bg-[#D3A121] px-2 py-1 rounded-md shadow-md">
+                                                <div className="absolute top-3 right-3 bg-primary px-2 py-1 rounded-md shadow-md">
                                                     <span className="text-[7px] text-black font-bold uppercase tracking-widest leading-none">After</span>
                                                 </div>
                                             </div>
@@ -130,9 +130,9 @@ const BeforeAfterPage: React.FC = memo(() => {
                 </div>
 
                 {/* Professional Note */}
-                <div className="mt-40 text-center animate-fade-in-up delay-500 bg-[#0D1023] p-16 rounded-[4rem] border border-white/5 mx-auto max-w-4xl relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-[#D3A121]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-                    <span className="material-symbols-outlined text-[#D3A121] text-4xl mb-6">workspace_premium</span>
+                <div className="mt-40 text-center animate-fade-in-up delay-500 bg-background-dark p-16 rounded-[4rem] border border-white/5 mx-auto max-w-4xl relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                    <span className="material-symbols-outlined text-primary text-4xl mb-6">workspace_premium</span>
                     <h3 className="text-white text-2xl font-bold mb-4 tracking-tight">Your Skin is Next</h3>
                     <p className="text-white/40 text-sm leading-relaxed max-w-xl mx-auto italic font-light">
                         "Real beauty is a science. Every transformation documented here is a result of precise clinical methodology and skin dedication."

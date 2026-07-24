@@ -24,7 +24,7 @@ const ContactOverlay: React.FC<ContactOverlayProps> = ({ isOpen, onClose }) => {
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 text-black/50 hover:text-[#D4AF37] transition-all z-20 hover:rotate-90"
+          className="absolute top-6 right-6 text-black/50 hover:text-primary transition-all z-20 hover:rotate-90"
         >
           <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -34,10 +34,10 @@ const ContactOverlay: React.FC<ContactOverlayProps> = ({ isOpen, onClose }) => {
         <div className="relative p-8 md:p-16 flex flex-col items-center">
           {/* Header */}
           <div className="text-center mb-12">
-            <h2 className="text-black text-4xl md:text-5xl font-serif font-bold mb-3 tracking-tight">
+            <h2 className="text-black text-4xl md:text-5xl font-bold mb-3 tracking-tight">
               Contact Us!
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto"></div>
+            <div className="w-20 h-1 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto"></div>
           </div>
 
           {/* Grid Container */}
@@ -45,26 +45,26 @@ const ContactOverlay: React.FC<ContactOverlayProps> = ({ isOpen, onClose }) => {
 
             {/* Left: Location */}
             <div className="flex flex-col items-center text-center space-y-6">
-              <div className="w-14 h-14 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/40 flex items-center justify-center">
-                <svg className="w-7 h-7 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-14 h-14 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center">
+                <svg className="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
               <div className="text-black space-y-3 text-sm md:text-base italic">
                 <p className="max-w-[280px] leading-relaxed">House No. 142, Near Sports Complex, Sector 78, Sahibzada Ajit Singh Nagar, Punjab 140308</p>
-                <p className="text-[#D4AF37] font-semibold not-italic">+91-70870-00365</p>
-                <p className="text-[#D4AF37]/60 underline hover:text-[#D4AF37] transition-colors cursor-pointer not-italic">www.zivaskinclinic.com</p>
+                <p className="text-primary font-semibold not-italic">+91-70870-00365</p>
+                <p className="text-primary/60 underline hover:text-primary transition-colors cursor-pointer not-italic">www.zivaskinclinic.com</p>
               </div>
-              <a href="#" className="text-black font-bold text-[10px] tracking-[4px] uppercase border-b border-[#D4AF37] pb-1 hover:text-[#D4AF37] transition-all">
+              <a href="#" className="text-black font-bold text-[10px] tracking-[4px] uppercase border-b border-primary pb-1 hover:text-primary transition-all">
                 Locate us on map
               </a>
             </div>
 
             {/* Right: Timings */}
             <div className="flex flex-col items-center text-center space-y-6">
-              <div className="w-14 h-14 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/40 flex items-center justify-center">
-                <svg className="w-7 h-7 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-14 h-14 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center">
+                <svg className="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>

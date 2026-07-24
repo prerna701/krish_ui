@@ -49,31 +49,31 @@ const TestimonialsSection: React.FC = () => {
   };
 
   return (
-    <section className="bg-[#FDFBF0] py-20 px-6 font-sans">
+    <section className="bg-cream py-20 px-6">
       <div className="max-w-7xl mx-auto">
 
         {/* Header Section */}
         <div className="text-center mb-16">
-          <p className="text-[#D4AF37] font-bold tracking-[3px] text-xs uppercase mb-2">Clients Testimonials</p>
-          <h2 className="text-[#020617] text-3xl md:text-5xl font-serif font-bold relative inline-block">
+          <p className="text-primary font-bold tracking-[3px] text-xs uppercase mb-2">Clients Testimonials</p>
+          <h2 className="text-slate-950 text-3xl md:text-5xl font-bold relative inline-block">
             Client Experiences at De Royal Core
-            <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-24 h-1.5 bg-[#D4AF37] rounded-full"></span>
+            <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-24 h-1.5 bg-primary rounded-full"></span>
           </h2>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-12 items-start">
 
           {/* Left Stats Card */}
-          <div className="w-full lg:w-1/4 bg-white p-8 rounded-2xl shadow-sm border border-[#D4AF37]/10 flex flex-col items-center text-center">
-            <div className="w-20 h-20 bg-[#020617] rounded-xl flex items-center justify-center mb-4 border border-[#D4AF37]">
-              <span className="text-[#D4AF37] text-4xl font-serif font-bold">Z</span>
+          <div className="w-full lg:w-1/4 bg-white p-8 rounded-2xl shadow-sm border border-primary/10 flex flex-col items-center text-center">
+            <div className="w-20 h-20 bg-slate-950 rounded-xl flex items-center justify-center mb-4 border border-primary">
+              <span className="text-primary text-4xl font-bold">Z</span>
             </div>
-            <h3 className="text-[#020617] font-bold text-xl mb-1">De Royal Core</h3>
-            <div className="flex text-[#D4AF37] mb-2 text-xl">
+            <h3 className="text-slate-950 font-bold text-xl mb-1">De Royal Core</h3>
+            <div className="flex text-primary mb-2 text-xl">
               {"★★★★★".split("").map((s, i) => <span key={i}>{s}</span>)}
             </div>
             <p className="text-gray-500 text-sm mb-6">260 Google reviews</p>
-            <button className="w-full py-3 border-2 border-[#020617] rounded-lg font-bold text-sm hover:bg-[#020617] hover:text-[#F5F5DC] transition-all">
+            <button className="w-full py-3 border-2 border-slate-950 rounded-lg font-bold text-sm hover:bg-slate-950 hover:text-cream transition-all">
               Write a review
             </button>
           </div>
@@ -84,7 +84,7 @@ const TestimonialsSection: React.FC = () => {
             {/* Navigation Arrow */}
             <button
               onClick={() => scroll('right')}
-              className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#020617] hover:bg-[#D4AF37] hover:text-white transition-all opacity-0 group-hover:opacity-100 hidden md:flex"
+              className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-slate-950 hover:bg-primary hover:text-white transition-all opacity-0 group-hover:opacity-100 hidden md:flex"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
             </button>
@@ -105,7 +105,7 @@ const TestimonialsSection: React.FC = () => {
                     <img src={review.image} alt={review.name} className="w-12 h-12 rounded-full object-cover" />
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
-                        <h4 className="font-bold text-[#020617]">{review.name}</h4>
+                        <h4 className="font-bold text-slate-950">{review.name}</h4>
                         <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Color_Icon.svg" className="w-4 h-4" alt="Google" />
                       </div>
                       <p className="text-gray-400 text-xs">{review.date}</p>
@@ -114,7 +114,7 @@ const TestimonialsSection: React.FC = () => {
 
                   {/* Rating & Verified */}
                   <div className="flex items-center gap-2 mb-4">
-                    <div className="flex text-[#D4AF37] text-sm">
+                    <div className="flex text-primary text-sm">
                       {"★★★★★".split("").map((s, i) => <span key={i}>{s}</span>)}
                     </div>
                     <span className="bg-blue-100 p-0.5 rounded-full">
@@ -126,7 +126,7 @@ const TestimonialsSection: React.FC = () => {
                     "{review.text}"
                   </p>
 
-                  <button className="text-gray-400 font-bold text-xs hover:text-[#D4AF37] transition-colors uppercase tracking-wider">
+                  <button className="text-gray-400 font-bold text-xs hover:text-primary transition-colors uppercase tracking-wider">
                     Read more
                   </button>
                 </div>

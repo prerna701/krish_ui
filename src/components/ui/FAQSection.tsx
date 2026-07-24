@@ -36,14 +36,14 @@ const FAQSection: React.FC = () => {
   };
 
   return (
-    <section className="bg-[#FDFBF0] py-20 px-6">
+    <section className="bg-cream py-20 px-6">
       <div className="max-w-4xl mx-auto">
 
         {/* Section Heading */}
         <div className="text-center mb-12">
-          <h2 className="text-[#020617] text-3xl md:text-4xl font-serif font-bold relative inline-block">
+          <h2 className="text-slate-950 text-3xl md:text-4xl font-bold relative inline-block">
             Frequently Asked Questions
-            <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-20 h-1 bg-[#D4AF37] rounded-full"></span>
+            <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-20 h-1 bg-primary rounded-full"></span>
           </h2>
         </div>
 
@@ -55,14 +55,14 @@ const FAQSection: React.FC = () => {
             return (
               <div
                 key={index}
-                className="overflow-hidden border border-[#D4AF37]/10 rounded-lg transition-all duration-300"
+                className="overflow-hidden border border-primary/10 rounded-lg transition-all duration-300"
               >
                 {/* Question Header */}
                 <button
                   onClick={() => toggleFAQ(index)}
                   className={`w-full flex items-center justify-between p-5 text-left transition-all duration-300 ${isOpen
-                      ? 'bg-[#020617] text-[#D4AF37]'
-                      : 'bg-[#F5F5DC]/50 text-[#020617] hover:bg-[#F5F5DC]'
+                      ? 'bg-slate-950 text-primary'
+                      : 'bg-cream/50 text-slate-950 hover:bg-cream'
                     }`}
                 >
                   <span className="font-bold text-sm md:text-base tracking-tight">
@@ -71,7 +71,7 @@ const FAQSection: React.FC = () => {
 
                   {/* Chevron Icon */}
                   <svg
-                    className={`w-5 h-5 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#D4AF37]' : 'text-gray-400'}`}
+                    className={`w-5 h-5 transition-transform duration-300 ${isOpen ? 'rotate-180 text-primary' : 'text-gray-400'}`}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -86,7 +86,7 @@ const FAQSection: React.FC = () => {
                     }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="p-5 text-sm md:text-base text-gray-700 bg-white leading-relaxed border-t border-[#D4AF37]/10">
+                    <div className="p-5 text-sm md:text-base text-gray-700 bg-white leading-relaxed border-t border-primary/10">
                       {item.answer}
                     </div>
                   </div>

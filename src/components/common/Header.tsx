@@ -36,26 +36,29 @@ const Header: React.FC = () => {
     };
 
     return (
-        <header className="fixed top-0 left-0 w-full h-24 z-50 bg-[#0D1023] border-b border-white/5 transition-all duration-300 shadow-2xl">
-            <div className="max-w-[1400px] 2xl:max-w-[1600px] mx-auto px-10 h-24 flex items-center justify-between">
+        <header className="fixed left-1/2 top-6 z-50 w-[calc(100%-2rem)] max-w-[1104px] -translate-x-1/2 border border-[#5d5030]/70 border-b-[#3a321f] bg-[#120f08]/88 shadow-[0_14px_42px_rgba(0,0,0,0.38)] backdrop-blur-xl transition-all duration-300">
+            <div className="mx-auto flex h-[58px] items-center justify-between px-4 md:px-8 lg:px-[98px]">
 
                 {/* Logo Section (Left on Mobile, Center on Desktop) */}
                 <div
                     onClick={() => handleNavigation('/')}
-                    className="flex flex-col items-center flex-none cursor-pointer group"
+                    className="group flex flex-none cursor-pointer flex-col items-start leading-none"
                 >
-                    <h1 className="text-2xl md:text-3xl font-nanito font-light tracking-[0.1em] text-primary transition-all group-hover:tracking-[0.5em] duration-500">
+                    <h1 className="font-serif text-2xl font-semibold tracking-normal text-[#d6b35b] transition-colors duration-300 group-hover:text-primary-light md:text-[25px]">
                         DRoyalCore
                     </h1>
+                    <span className="mt-1 hidden text-[7px] font-bold uppercase tracking-[0.38em] text-[#cbb56f]/62 md:block">
+                        Skin rituals
+                    </span>
 
                 </div>
 
                 {/* Center Navigation */}
-                <nav className="hidden lg:flex items-center gap-12 flex-1 justify-center ml-12">
+                <nav className="ml-8 hidden flex-1 items-center justify-center gap-1 lg:flex">
                     {navLinks.map((link) => (
                         <div
                             key={link.name}
-                            className="relative group h-24 flex items-center"
+                            className="group relative flex h-[58px] items-center"
                             onMouseEnter={() => link.id && setIsDropdownOpen(link.id as any)}
                             onMouseLeave={() => setIsDropdownOpen(null)}
                         >
@@ -66,21 +69,22 @@ const Header: React.FC = () => {
                                     if (link.path) handleNavigation(link.path);
                                     else if (!link.id && link.href) handleNavigation(link.href);
                                 }}
-                                className="text-[10px] 2xl:text-[11px] uppercase tracking-[0.3em] font-sans font-medium hover:text-primary transition-colors flex items-center gap-2"
+                                className="relative flex min-h-9 items-center gap-1.5 px-3 text-[8px] font-extrabold uppercase tracking-[0.24em] text-[#d8d0b8]/70 transition-colors duration-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/70 focus:ring-offset-2 focus:ring-offset-[#120f08] 2xl:text-[9px]"
                             >
 
                                 {link.name}
-                                {link.id && <span className="material-symbols-outlined text-sm leading-none opacity-40">expand_more</span>}
+                                {link.id && <span className="material-symbols-outlined text-[13px] leading-none opacity-55 transition-opacity group-hover:opacity-90">expand_more</span>}
+                                <span className="absolute bottom-0 left-4 right-4 h-px origin-left scale-x-0 bg-primary/80 transition-transform duration-300 group-hover:scale-x-100" />
                             </a>
 
                             {link.id && isDropdownOpen === link.id && (
-                                <div className="absolute top-[100%] left-1/2 -translate-x-1/2 w-64 bg-background-dark/95 border border-white/10 shadow-3xl py-8 animate-in fade-in slide-in-from-top-2 duration-300 backdrop-blur-md">
+                                <div className="animate-in fade-in slide-in-from-top-2 absolute left-1/2 top-full w-72 -translate-x-1/2 border border-primary/20 bg-[#120f08]/96 py-5 shadow-[0_28px_80px_rgba(0,0,0,0.52)] backdrop-blur-xl duration-300">
                                     <div className="space-y-2">
                                         {link.items?.map((item: any) => (
                                             <button
                                                 key={typeof item === 'string' ? item : item.name}
                                                 onClick={() => handleNavigation(typeof item === 'string' ? '#' : item.path)}
-                                                className="w-full text-left px-10 py-3 text-[9px] uppercase tracking-[0.4em] text-white/40 hover:bg-primary/5 hover:text-primary transition-all border-l-2 border-transparent hover:border-primary"
+                                                className="w-full border-l-2 border-transparent px-8 py-3 text-left text-[9px] font-semibold uppercase tracking-[0.34em] text-white/40 transition-all duration-300 hover:border-primary hover:bg-primary/10 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/70 focus:ring-inset"
                                             >
                                                 {typeof item === 'string' ? item : item.name}
                                             </button>
@@ -93,18 +97,18 @@ const Header: React.FC = () => {
                 </nav>
 
                 {/* Right Actions */}
-                <div className="flex items-center gap-8 ml-4 border-l border-white/10 pl-10 hidden md:flex">
-                    <button className="hover:text-primary transition-all duration-300 hover:scale-110">
-                        <span className="material-symbols-outlined text-xl font-light">search</span>
+                <div className="ml-4 hidden items-center gap-2 md:flex">
+                    <button className="flex size-7 items-center justify-center rounded-md border border-[#6a5a33]/70 bg-white/[0.03] text-[#d8d0b8]/72 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/10 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/70">
+                        <span className="material-symbols-outlined text-[16px] font-light">search</span>
                     </button>
-                    <button className="relative hover:text-primary transition-all duration-300 hover:scale-110">
-                        <span className="material-symbols-outlined text-xl font-light">shopping_bag</span>
-                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-background-dark scale-90">2</span>
+                    <button className="relative flex size-7 items-center justify-center rounded-md border border-[#6a5a33]/70 bg-white/[0.03] text-[#d8d0b8]/72 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/10 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/70">
+                        <span className="material-symbols-outlined text-[16px] font-light">shopping_bag</span>
+                        <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 scale-90 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-[#120d04]">2</span>
                     </button>
                 </div>
 
                 {/* Mobile Menu Toggle */}
-                <button className="lg:hidden hover:text-primary transition-colors">
+                <button className="flex size-8 items-center justify-center rounded-md border border-[#6a5a33]/70 bg-white/[0.03] text-white/70 transition-colors hover:border-primary/60 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/70 lg:hidden">
                     <span className="material-symbols-outlined text-2xl">menu</span>
                 </button>
             </div>

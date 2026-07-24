@@ -1,4 +1,5 @@
 import Hero from '../components/ui/Hero';
+import BrandVideo from '../components/ui/BrandVideo';
 import TreatmentsPreview from '../components/ui/TreatmentsPreview';
 import BeforeAfter from '../components/ui/BeforeAfter';
 import AboutUsSection from '../components/ui/AboutUsSection';
@@ -19,6 +20,7 @@ const Home: React.FC = () => {
     return (
         <>
             <Hero />
+            <BrandVideo />
             <AboutUsSection />
             <TreatmentsPreview
                 onSelect={(id) => navigate(`/treatment/${id}`)}

@@ -73,13 +73,13 @@ const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll }) => (
         <div className="mt-16 flex justify-center">
             <button
                 onClick={onViewAll}
-                className="group relative px-10 py-4 bg-transparent border border-[#D4AF37]/30 hover:border-[#D4AF37] text-[#D4AF37] rounded-full transition-all duration-500 overflow-hidden"
+                className="group relative px-10 py-4 bg-transparent border border-primary/30 hover:border-primary text-primary rounded-full transition-all duration-500 overflow-hidden"
             >
                 <span className="relative z-10 font-bold tracking-widest text-sm flex items-center gap-3">
                     VIEW ALL RESULTS
                     <span className="material-symbols-outlined transition-transform group-hover:translate-x-1">east</span>
                 </span>
-                <div className="absolute inset-0 bg-[#D4AF37] translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
                 <style>{`
                     .group:hover .relative { color: black !important; }
                 `}</style>

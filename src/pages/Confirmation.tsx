@@ -25,10 +25,10 @@ const Confirmation: React.FC = () => {
     const bookingId = "AUR-" + Math.random().toString(36).substr(2, 6).toUpperCase();
 
     return (
-        <div className="bg-[#0D1023] text-white h-screen flex flex-col font-sans overflow-hidden selection:bg-primary/30 relative">
+        <div className="bg-background-dark text-white h-screen flex flex-col overflow-hidden selection:bg-primary/30 relative">
 
             {/* Extremely Compact Header */}
-            <header className="flex items-center bg-[#0D1023] p-3 border-b border-white/5 h-14 shrink-0 px-6">
+            <header className="flex items-center bg-background-dark p-3 border-b border-white/5 h-14 shrink-0 px-6">
                 <button
                     onClick={onBackToHome}
                     className="text-white flex items-center justify-center transition-all hover:text-primary p-1.5 rounded-full border border-white/5"
@@ -36,7 +36,7 @@ const Confirmation: React.FC = () => {
                     <span className="material-symbols-outlined text-lg">close</span>
                 </button>
                 <div className="flex-1 flex justify-center">
-                    <h1 className="text-xs font-aurum font-bold tracking-[0.3em] uppercase text-primary">
+                    <h1 className="text-xs font-bold tracking-[0.3em] uppercase text-primary">
                         RITUAL <span className="text-white/20 font-light ml-1">SECURED</span>
                     </h1>
                 </div>
@@ -58,7 +58,7 @@ const Confirmation: React.FC = () => {
                             <span className="h-px w-4 bg-primary/40"></span>
                             <span className="text-[7px] md:text-[9px] font-bold text-primary tracking-[0.5em] uppercase">Appointment Confirmed</span>
                         </div>
-                        <h2 className="text-xl md:text-4xl font-aurum font-bold leading-none tracking-tight">Ritual Secured for {userData?.name?.split(' ')[0]}</h2>
+                        <h2 className="text-xl md:text-4xl font-bold leading-none tracking-tight">Ritual Secured for {userData?.name?.split(' ')[0]}</h2>
                         <p className="text-white/20 text-[7px] md:text-[8px] font-bold tracking-[0.4em] uppercase mt-2">Reference ID: {bookingId}</p>
                     </div>
                 </div>
@@ -77,7 +77,7 @@ const Confirmation: React.FC = () => {
                             />
                             <div className="flex-1 overflow-hidden">
                                 <p className="text-primary/40 text-[7px] font-bold uppercase tracking-widest">{treatment?.subtitle || 'Ritual'}</p>
-                                <h3 className="text-[10px] md:text-xs font-aurum font-bold truncate">{treatment?.title || 'Signature Ritual'}</h3>
+                                <h3 className="text-[10px] md:text-xs font-bold truncate">{treatment?.title || 'Signature Ritual'}</h3>
                             </div>
                         </div>
 
@@ -85,11 +85,11 @@ const Confirmation: React.FC = () => {
                         <div className="grid grid-cols-2 gap-3">
                             <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 text-center">
                                 <span className="material-symbols-outlined text-primary text-base mb-1">calendar_month</span>
-                                <p className="text-white font-bold text-[9px] uppercase tracking-widest font-aurum">Oct 24</p>
+                                <p className="text-white font-bold text-[9px] uppercase tracking-widest">Oct 24</p>
                             </div>
                             <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 text-center">
                                 <span className="material-symbols-outlined text-primary text-base mb-1">schedule</span>
-                                <p className="text-white font-bold text-[9px] uppercase tracking-widest font-aurum">2:30 PM</p>
+                                <p className="text-white font-bold text-[9px] uppercase tracking-widest">2:30 PM</p>
                             </div>
                         </div>
 
@@ -118,7 +118,7 @@ const Confirmation: React.FC = () => {
                         <div className="absolute top-6 left-6 p-4 md:p-6 bg-[#0D0B08]/80 backdrop-blur-xl border border-white/10 rounded-2xl max-w-xs transition-all pointer-events-none group-hover:border-primary/40">
                             <div className="flex items-center gap-3 mb-2">
                                 <span className="material-symbols-outlined text-primary text-lg">location_on</span>
-                                <h4 className="text-[10px] md:text-xs font-aurum font-bold uppercase tracking-widest">Aura Pavilion</h4>
+                                <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-widest">Aura Pavilion</h4>
                             </div>
                             <p className="text-white/40 text-[9px] leading-relaxed italic">77 Golden Boulevard, Floor 4, Luxury District</p>
                         </div>
@@ -160,7 +160,7 @@ const Confirmation: React.FC = () => {
 
                         <div className="text-center space-y-8">
                             <div className="space-y-2">
-                                <h1 className="text-3xl font-aurum font-bold tracking-[0.2em] text-primary">AURUM</h1>
+                                <h1 className="text-3xl font-bold tracking-[0.2em] text-primary">AURUM</h1>
                                 <p className="text-[10px] text-white/30 uppercase tracking-[0.5em]">Official Transaction Receipt</p>
                             </div>
 
@@ -169,29 +169,29 @@ const Confirmation: React.FC = () => {
                             <div className="space-y-4 text-left">
                                 <div className="flex justify-between items-baseline">
                                     <span className="text-[9px] text-white/20 uppercase font-bold tracking-widest">Client Name</span>
-                                    <span className="text-sm font-aurum text-white tracking-widest">{userData?.name || 'Guest'}</span>
+                                    <span className="text-sm text-white tracking-widest">{userData?.name || 'Guest'}</span>
                                 </div>
                                 <div className="flex justify-between items-baseline">
                                     <span className="text-[9px] text-white/20 uppercase font-bold tracking-widest">Phone</span>
-                                    <span className="text-sm font-sans text-white/80">{userData?.phone}</span>
+                                    <span className="text-sm text-white/80">{userData?.phone}</span>
                                 </div>
                                 {userData?.email && (
                                     <div className="flex justify-between items-baseline">
                                         <span className="text-[9px] text-white/20 uppercase font-bold tracking-widest">Email</span>
-                                        <span className="text-xs font-sans text-white/60">{userData?.email}</span>
+                                        <span className="text-xs text-white/60">{userData?.email}</span>
                                     </div>
                                 )}
                                 <div className="flex justify-between items-baseline pt-4">
                                     <span className="text-[9px] text-white/20 uppercase font-bold tracking-widest">Ritual</span>
-                                    <span className="text-sm font-aurum text-primary italic">{treatment?.title}</span>
+                                    <span className="text-sm text-primary italic">{treatment?.title}</span>
                                 </div>
                                 <div className="flex justify-between items-baseline">
                                     <span className="text-[9px] text-white/20 uppercase font-bold tracking-widest">DateTime</span>
-                                    <span className="text-sm font-aurum text-white">Oct 24 • 2:30 PM</span>
+                                    <span className="text-sm text-white">Oct 24 • 2:30 PM</span>
                                 </div>
                                 <div className="flex justify-between items-baseline">
                                     <span className="text-[9px] text-white/20 uppercase font-bold tracking-widest">Total paid</span>
-                                    <span className="text-xl font-aurum text-white">${treatment?.price}</span>
+                                    <span className="text-xl text-white">${treatment?.price}</span>
                                 </div>
                             </div>
 
