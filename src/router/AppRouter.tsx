@@ -5,26 +5,28 @@ import AdminLayout from '../layouts/AdminLayout';
 import Home from '../pages/Home';
 import TreatmentsList from '../pages/TreatmentsList';
 import SkinTreatment from '../pages/SkinTreatment';
-import Confirmation from '../pages/Confirmation';
 import BeforeAfterPage from '../pages/BeforeAfterPage';
-import RitualProcessPage from '../pages/RitualProcessPage';
-import RitualBenefitsPage from '../pages/RitualBenefitsPage';
-import AftercareProtocolPage from '../pages/AftercareProtocolPage';
-import RitualResultsPage from '../pages/RitualResultsPage';
+import PricingPage from '../pages/PricingPage';
+import Confirmation from '../pages/Confirmation';
+import ScrollToTop from '../components/common/ScrollToTop';
 
 const AppRouter = () => {
     return (
-        <Routes>
+        <>
+            <ScrollToTop />
+            <Routes>
             <Route element={<MainLayout />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/treatments" element={<TreatmentsList />} />
                 <Route path="/treatment/:id" element={<SkinTreatment />} />
-                <Route path="/confirmation" element={<Confirmation />} />
                 <Route path="/results" element={<BeforeAfterPage />} />
-                <Route path="/treatment/:id/process" element={<RitualProcessPage />} />
-                <Route path="/treatment/:id/benefits" element={<RitualBenefitsPage />} />
-                <Route path="/treatment/:id/aftercare" element={<AftercareProtocolPage />} />
-                <Route path="/treatment/:id/results" element={<RitualResultsPage />} />
+                <Route path="/confirmation" element={<Confirmation />} />
+                <Route path="/pricing" element={<PricingPage />} />
+                <Route path="/gallery" element={<div className="p-20 text-center text-2xl mt-32">Gallery Page (Coming Soon)</div>} />
+                <Route path="/offers" element={<div className="p-20 text-center text-2xl mt-32">Offers Page (Coming Soon)</div>} />
+                <Route path="/about" element={<div className="p-20 text-center text-2xl mt-32">About Page (Coming Soon)</div>} />
+                <Route path="/ai-analysis" element={<div className="p-20 text-center text-2xl mt-32">AI Skin Analysis (Coming Soon)</div>} />
+                <Route path="/contact" element={<div className="p-20 text-center text-2xl mt-32">Contact Page (Coming Soon)</div>} />
             </Route>
 
             {/* Auth Routes */}
@@ -37,6 +39,7 @@ const AppRouter = () => {
                 {/* <Route path="/admin" element={<AdminDashboard />} /> */}
             </Route>
         </Routes>
+        </>
     );
 };
 
