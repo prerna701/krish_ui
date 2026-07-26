@@ -5,16 +5,16 @@ const ClinicGallery: React.FC = memo(() => {
     const { clinicGallery } = UI_STRINGS;
 
     return (
-       <section
-  className="bg-gradient-to-br from-[#F2E9D8] via-[#EADBCA] to-[#D9A577] py-16 px-6"
->
+        <section
+            className="bg-gradient-to-br from-[#F2E9D8] via-[#EADBCA] to-[#D9A577] min-h-[calc(100vh-90px)] py-8 px-6 flex flex-col justify-center w-full"
+        >
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
-                <div className="text-center mb-20 space-y-4">
+                <div className="text-center mb-10 space-y-2">
                     <span className="text-primary text-xs font-bold uppercase tracking-[5px] block animate-fade-in">
                         {clinicGallery.subtitle}
                     </span>
-                    <h2 className="text-slate-950 text-4xl md:text-6xl font-bold tracking-tight">
+                    <h2 className="text-slate-950 text-3xl md:text-5xl font-bold tracking-tight">
                         {clinicGallery.title} <span className="text-primary italic">{clinicGallery.titleSuffix}</span>
                     </h2>
                     <div className="flex justify-center mt-6">
@@ -22,12 +22,12 @@ const ClinicGallery: React.FC = memo(() => {
                     </div>
                 </div>
 
-                {/* Masonry-Style Grid */}
-                <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+                {/* Uniform Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                     {clinicGallery.images.map((img, idx) => (
                         <div
                             key={idx}
-                            className="break-inside-avoid group relative rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-[0_30px_60px_rgba(211,175,55,0.2)] transition-all duration-700 hover:-translate-y-2 border border-primary/5"
+                            className="group relative rounded-[1.5rem] overflow-hidden shadow-xl hover:shadow-[0_30px_60px_rgba(211,175,55,0.2)] transition-all duration-700 hover:-translate-y-2 border border-primary/5 aspect-[4/3]"
                         >
                             <img
                                 src={img.url}
@@ -57,7 +57,7 @@ const ClinicGallery: React.FC = memo(() => {
                 </div>
 
                 {/* Bottom CTA or Note */}
-                <div className="mt-20 text-center">
+                <div className="mt-8 text-center flex-shrink-0">
                     <p className="text-gray-400 text-xs uppercase tracking-[4px] font-medium">
                         World-Class Infrastructure • Advanced Skin Technology • Luxury Care
                     </p>
