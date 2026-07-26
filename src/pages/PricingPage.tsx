@@ -34,10 +34,10 @@ const PricingPage: React.FC = () => {
         <div className="min-h-screen bg-[#FDFBF7] pt-32 pb-20 px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-4xl">
                 <div className="text-center mb-16">
-                    <h1 className="font-cinzel text-4xl font-bold tracking-tight text-[#3A2D23] sm:text-5xl">
+                    <h1 className="font-sans text-4xl font-bold tracking-tight text-[#3A2D23] sm:text-5xl">
                         Investment in Your Skin
                     </h1>
-                    <p className="mt-4 font-cormorant text-xl italic text-[#8B7A66]">
+                    <p className="mt-4 font-sans text-xl italic text-[#8B7A66]">
                         Transparent, premium pricing for world-class dermatological care.
                     </p>
                 </div>
@@ -54,7 +54,7 @@ const PricingPage: React.FC = () => {
                             {pricingData.map((item, index) => (
                                 <tr key={index} className="transition-colors hover:bg-[#F8F1E6]/50">
                                     <td className="px-8 py-5 font-sans text-[15px] text-[#5D4634]">{item.treatment}</td>
-                                    <td className="px-8 py-5 font-serif text-lg font-semibold text-[#8A6423] text-right">{item.price}</td>
+                                    <td className="px-8 py-5 font-sans text-lg font-semibold text-[#8A6423] text-right">{item.price}</td>
                                 </tr>
                             ))}
                         </tbody>

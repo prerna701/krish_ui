@@ -1,20 +1,19 @@
 import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import Header from '../components/common/Header';
-import Footer from '../components/common/Footer';
-import ThankYouSection from '../components/ui/ThankYouSection';
+import Footer from '../components/ui/Footer';
 import ContactOverlay from '../components/ui/ContactOverlay';
+
+import ThankYouCard from '../components/ui/ThankYouCard';
 
 const MainLayout: React.FC = () => {
     const [isContactOpen, setIsContactOpen] = useState(false);
 
     return (
-        <div className="dark bg-background-dark selection:bg-primary/30 selection:text-white min-h-screen">
-            <Header />
-            <main>
+        <div className="bg-gradient-to-b from-[#FDFBF7] to-[#F2E9D8] selection:bg-primary/30 selection:text-white min-h-screen flex flex-col text-[#3A2D23]">
+            <main className="flex-1">
                 <Outlet />
             </main>
-            <ThankYouSection onContactClick={() => setIsContactOpen(true)} />
+            <ThankYouCard onOpenContact={() => setIsContactOpen(true)} />
             <Footer />
             <ContactOverlay isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
         </div>

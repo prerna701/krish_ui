@@ -16,10 +16,10 @@ const TreatmentsList: React.FC = () => {
         <div className="min-h-screen bg-[#FDFBF7] pt-32 pb-20">
             {/* Header Content */}
             <div className="max-w-7xl mx-auto px-6 md:px-10 text-center mb-16">
-                <h1 className="font-cinzel text-5xl md:text-6xl font-bold text-[#3A2D23] mb-4">
+                <h1 className="font-sans text-5xl md:text-6xl font-bold text-[#3A2D23] mb-4">
                     Our Treatments
                 </h1>
-                <p className="font-cormorant text-xl md:text-2xl italic text-[#8B7A66] max-w-3xl mx-auto">
+                <p className="font-sans text-xl md:text-2xl italic text-[#8B7A66] max-w-3xl mx-auto">
                     Advanced dermatological care blended with a luxurious experience. Discover the perfect ritual for your skin.
                 </p>
             </div>
@@ -45,7 +45,7 @@ const TreatmentsList: React.FC = () => {
 
                             {/* Content */}
                             <div className="p-8 flex flex-col flex-1">
-                                <h3 className="font-cinzel text-xl font-bold text-[#3A2D23] mb-3 leading-snug">
+                                <h3 className="font-sans text-xl font-bold text-[#3A2D23] mb-3 leading-snug">
                                     {treatment.title}
                                 </h3>
                                 <p className="font-sans text-sm text-[#5D4634] line-clamp-3 mb-6 flex-1 leading-relaxed">

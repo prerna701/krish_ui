@@ -7,7 +7,7 @@ const Footer = () => {
             <div className="relative z-10 mx-auto max-w-[1400px] px-6 pb-10 pt-20 md:px-10 md:pt-24">
                 <div className="grid grid-cols-1 gap-10 border-b border-primary/10 pb-14 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-[1.35fr_0.9fr_0.9fr_1fr]">
                     <div className="space-y-5">
-                        <h3 className="font-serif text-4xl font-semibold text-primary">
+                        <h3 className="font-sans text-4xl font-semibold text-primary">
                             DRoyalCore
                         </h3>
                         <p className="max-w-sm text-sm leading-7 text-cream/60">

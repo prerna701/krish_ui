@@ -15,7 +15,7 @@ const ThankYouSection = ({ onContactClick }: ThankYouSectionProps) => {
 
             <div className="mx-auto mb-6 flex w-max max-w-full items-center justify-center gap-4 border border-primary/20 bg-primary/5 px-5 py-3">
               <span className="h-px w-8 bg-primary/50" />
-              <h2 className="font-serif text-3xl font-semibold tracking-normal text-cream md:text-5xl">
+              <h2 className="font-sans text-3xl font-semibold tracking-normal text-cream md:text-5xl">
                 Thank You for <span className="text-primary">Visiting</span>
               </h2>
               <span className="h-px w-8 bg-primary/50" />

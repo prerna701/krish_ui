@@ -1,5 +1,6 @@
 import React from 'react';
 import { treatmentsData } from '../../data/treatmentsData';
+import GlossyButton from './GlossyButton';
 
 interface TreatmentsPreviewProps {
     onSelect: (id: string) => void;
@@ -22,7 +23,7 @@ const TreatmentsPreview: React.FC<TreatmentsPreviewProps> = ({ onSelect, onViewA
                         <span className="text-primary tracking-[0.65em] uppercase text-[10px] font-bold">The Collection</span>
                         <div className="h-px w-16 bg-gradient-to-l from-transparent to-primary/45"></div>
                     </div>
-                    <h2 className="font-serif text-5xl md:text-7xl font-semibold text-white tracking-normal leading-none">
+                    <h2 className="font-sans text-5xl md:text-7xl font-semibold text-white tracking-normal leading-none">
                         Signature <span className="text-primary italic">Treatments</span>
                     </h2>
                     <p className="text-white/55 text-[11px] md:text-sm tracking-[0.22em] md:tracking-[0.3em] max-w-2xl mx-auto uppercase leading-7">
@@ -39,7 +40,7 @@ const TreatmentsPreview: React.FC<TreatmentsPreviewProps> = ({ onSelect, onViewA
                             className="group flex cursor-pointer flex-col gap-5"
                         >
                             {/* Heading - Outside and Top */}
-                            <h4 className="min-h-[3.5rem] text-center font-serif text-2xl font-semibold leading-tight text-white/90 transition-colors duration-500 group-hover:text-primary 2xl:text-3xl">
+                            <h4 className="min-h-[3.5rem] text-center font-sans text-2xl font-semibold leading-tight text-white/90 transition-colors duration-500 group-hover:text-primary 2xl:text-3xl">
                                 {treatment.title}
                             </h4>
 
@@ -54,10 +55,9 @@ const TreatmentsPreview: React.FC<TreatmentsPreviewProps> = ({ onSelect, onViewA
 
                                 {/* Hover Overlay */}
                                 <div className="absolute inset-2 z-40 flex items-end justify-center rounded-lg bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                                    <div className="flex items-center gap-2 bg-primary px-5 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#120d04] shadow-[0_0_30px_rgba(212,175,55,0.28)] transition-all duration-500 translate-y-4 group-hover:translate-y-0">
+                                    <GlossyButton className="!px-5 !py-2.5 !text-[10px] translate-y-4 group-hover:translate-y-0 shadow-[0_0_30px_rgba(212,175,55,0.28)]">
                                         Explore Ritual
-                                        <span className="material-symbols-outlined text-base">east</span>
-                                    </div>
+                                    </GlossyButton>
                                 </div>
 
                                 {/* Subtle inner shadow for depth */}
@@ -69,19 +69,9 @@ const TreatmentsPreview: React.FC<TreatmentsPreviewProps> = ({ onSelect, onViewA
 
                 {/* View All Button */}
                 <div className="mt-20 flex justify-center relative z-50">
-                    <button
-                        onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            onViewAll();
-                        }}
-                        className="group relative overflow-hidden border border-primary/35 bg-primary/5 px-9 py-4 text-primary shadow-[0_20px_55px_rgba(0,0,0,0.28)] transition-all duration-500 hover:-translate-y-0.5 hover:border-primary hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary/80 focus:ring-offset-4 focus:ring-offset-[#050403]"
-                    >
-                        <span className="relative z-10 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] transition-colors duration-500 group-hover:text-[#120d04]">
-                            VIEW ALL RITUALS
-                            <span className="material-symbols-outlined transition-transform group-hover:translate-x-1">east</span>
-                        </span>
-                    </button>
+                    <GlossyButton onClick={onViewAll}>
+                        VIEW ALL RITUALS
+                    </GlossyButton>
                 </div>
             </div>
         </section>

@@ -1,11 +1,12 @@
 import React, { memo } from 'react';
 import { UI_STRINGS } from '../../constants/uiContent';
+import GlossyButton from './GlossyButton';
 
 const AboutUsSection: React.FC = memo(() => {
     const { aboutSection } = UI_STRINGS;
 
     return (
-        <section className="bg-cream py-24 px-6 overflow-hidden">
+        <section className="bg-gradient-to-br from-[#F2E9D8] via-[#EADBCA] to-[#D9A577] py-24 px-6 overflow-hidden">
             <div className="max-w-7xl mx-auto flex flex-col lg:flex-row-reverse items-center gap-20">
 
                 {/* Right Side: Text Content */}
@@ -29,13 +30,9 @@ const AboutUsSection: React.FC = memo(() => {
                     </div>
 
                     {/* Premium Button */}
-                    <button className="group relative inline-flex items-center px-12 py-5 bg-slate-950 text-white font-bold uppercase tracking-[3px] text-[10px] rounded-full overflow-hidden transition-all hover:pr-14 shadow-2xl hover:bg-primary hover:text-slate-950">
-                        <span className="relative z-10">{aboutSection.buttonText}</span>
-                        <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                        </svg>
-                        <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-                    </button>
+                    <GlossyButton className="text-xs">
+                        {aboutSection.buttonText}
+                    </GlossyButton>
                 </div>
 
                 {/* Left Side: Image Grid with Experience Badge */}

@@ -18,7 +18,9 @@ export default {
         "cream": "#FAF4E4", // canonical light surface + light-on-dark text
       },
       fontFamily: {
-        "sans": ["Inter", "sans-serif"]
+        sans: ['Nunito', 'sans-serif'],
+        serif: ['Nunito', 'sans-serif'],
+        cormorant: ['Nunito', 'sans-serif'],
       },
       borderRadius: {
         "DEFAULT": "0.25rem",

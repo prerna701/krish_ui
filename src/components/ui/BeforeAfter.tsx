@@ -1,4 +1,5 @@
 import React from "react";
+import GlossyButton from './GlossyButton';
 
 const cases = [
     {
@@ -23,7 +24,9 @@ interface BeforeAfterProps {
 }
 
 const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll }) => (
-    <section style={{ background: "#fff", padding: "60px 24px" }}>
+    <section
+  className="bg-gradient-to-br from-[#F2E9D8] via-[#EADBCA] to-[#D9A577] py-16 px-6"
+>
         <h2 style={{ textAlign: "center", fontSize: "2rem", fontWeight: 700, marginBottom: 8, color: "#111" }}>
             Before &amp; After
         </h2>
@@ -71,19 +74,9 @@ const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll }) => (
 
         {/* View All Button */}
         <div className="mt-16 flex justify-center">
-            <button
-                onClick={onViewAll}
-                className="group relative px-10 py-4 bg-transparent border border-primary/30 hover:border-primary text-primary rounded-full transition-all duration-500 overflow-hidden"
-            >
-                <span className="relative z-10 font-bold tracking-widest text-sm flex items-center gap-3">
-                    VIEW ALL RESULTS
-                    <span className="material-symbols-outlined transition-transform group-hover:translate-x-1">east</span>
-                </span>
-                <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-                <style>{`
-                    .group:hover .relative { color: black !important; }
-                `}</style>
-            </button>
+            <GlossyButton onClick={onViewAll}>
+                VIEW ALL RESULTS
+            </GlossyButton>
         </div>
     </section>
 );

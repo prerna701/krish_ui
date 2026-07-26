@@ -41,55 +41,76 @@ const Header: React.FC = () => {
     };
 
     return (
-        <header className="sticky top-0 z-50 border-b border-[#DDD0B8] bg-[#F2E9D8]/95 backdrop-blur-md">
-            <div className="mx-auto flex h-[88px] max-w-[1600px] items-center justify-between px-6 md:px-10 lg:px-20">
+        <header className="bg-gradient-to-br from-[#3A2D23] to-[#050403] border-b border-[#a68a4c]/20 sticky top-0 z-50 relative">
+            {/* Fixed bottom border */}
+            <div
+                className="absolute bottom-0 left-0 w-full h-[3px]"
+                style={{
+                    background: 'linear-gradient(90deg, transparent, #3A2D23, #a68a4c, #3A2D23, transparent)',
+                }}
+            />
+            <div className="w-full mx-auto px-8 py-6 flex items-center justify-between">
 
-                {/* Logo Section (Left on Mobile, Center on Desktop) */}
+                {/* Logo Section */}
                 <div
                     onClick={() => handleNavigation('/')}
-                    className="group flex flex-none cursor-pointer flex-col items-start leading-none"
+                    className="flex flex-col cursor-pointer"
                 >
-                    <h1 className="font-serif text-[30px] font-semibold tracking-tight text-[#8A6423] transition-colors duration-300 hover:text-[#B88A2F]">
-                        DRoyalCore
+                    <h1 className="text-[#EADBCA] font-serif text-3xl font-semibold leading-tight tracking-wide">
+                        D Royal Core
                     </h1>
-                    <span className="mt-1 hidden text-[9px] font-bold uppercase tracking-[0.45em] text-[#8B7A66] md:block">
-                        Skin rituals
+                    <span className="text-[#EADBCA] font-serif text-sm font-semibold tracking-widest text-center mt-[-4px]">
+                        Skin Rituals
                     </span>
                 </div>
 
-                {/* Center Navigation */}
-                <nav className="ml-8 hidden flex-1 items-center justify-center gap-10 lg:flex">
+                {/* Navigation Links */}
+                <nav className="hidden lg:flex items-center space-x-10">
                     {navLinks.map((link) => (
                         <div
                             key={link.name}
-                            className="group relative flex h-[88px] items-center"
+                            className="relative group"
                             onMouseEnter={() => link.id && setIsDropdownOpen(link.id as any)}
                             onMouseLeave={() => setIsDropdownOpen(null)}
                         >
-                            <a
-                                href={link.href || '#'}
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    if (link.path) handleNavigation(link.path);
-                                    else if (!link.id && link.href) handleNavigation(link.href);
-                                }}
-                                className="relative flex min-h-9 items-center gap-1.5 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5D4634] transition-colors duration-300 hover:text-[#B88932] focus:outline-none focus:ring-2 focus:ring-[#B88932]/70 focus:ring-offset-2 focus:ring-offset-[#F2E9D8]"
-                            >
-                                {link.name}
-                                {link.id && <span className="material-symbols-outlined text-[13px] leading-none opacity-55 transition-opacity group-hover:opacity-90">expand_more</span>}
-                                <span className="absolute bottom-[-28px] left-4 right-4 h-[2px] origin-left scale-x-0 bg-[#C89B3C] transition-transform duration-300 group-hover:scale-x-100" />
-                            </a>
+                            {link.id ? (
+                                /* Treatments with dropdown arrow */
+                                <div
+                                    className="flex items-center gap-1 cursor-pointer relative after:absolute after:bottom-[-6px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#a68a4c] after:transition-transform after:duration-300 group-hover:after:scale-x-100"
+                                    onClick={() => link.path && handleNavigation(link.path)}
+                                >
+                                    <span className="text-[#a68a4c] font-medium text-sm tracking-widest uppercase transition-colors duration-300 hover:opacity-70">
+                                        {link.name}
+                                    </span>
+                                    <svg className="w-3 h-3 text-[#a68a4c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+                                    </svg>
+                                </div>
+                            ) : (
+                                /* Regular nav links */
+                                <a
+                                    href={link.href || '#'}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        if (link.href) handleNavigation(link.href);
+                                    }}
+                                    className="text-[#EADBCA] font-medium text-sm tracking-widest uppercase transition-colors duration-300 hover:text-[#a68a4c] relative after:absolute after:bottom-[-6px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#a68a4c] after:transition-transform after:duration-300 group-hover:after:scale-x-100"
+                                >
+                                    {link.name}
+                                </a>
+                            )}
 
+                            {/* Dropdown Menu */}
                             {link.id && isDropdownOpen === link.id && (
-                                <div className="animate-in fade-in slide-in-from-top-2 absolute left-1/2 top-full w-72 -translate-x-1/2 border border-[#E7D8BF] bg-[#FFFDF9] py-5 shadow-[0_20px_60px_rgba(43,31,18,.12)] duration-300">
-                                    <div className="space-y-2">
-                                        {link.items?.map((item: any) => (
+                                <div className="absolute left-1/2 top-full mt-2 w-72 -translate-x-1/2 border border-[#a68a4c]/20 bg-[#FFFDF9] py-5 shadow-[0_20px_60px_rgba(43,31,18,.12)] z-50">
+                                    <div className="space-y-1">
+                                        {link.items?.map((item) => (
                                             <button
-                                                key={typeof item === 'string' ? item : item.name}
-                                                onClick={() => handleNavigation(typeof item === 'string' ? '#' : item.path)}
-                                                className="w-full border-l-2 border-transparent px-8 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.15em] text-[#5D4634] transition-all duration-300 hover:border-[#C89B3C] hover:bg-[#F8F1E6] hover:text-[#B88932] focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/70 focus:ring-inset"
+                                                key={item.name}
+                                                onClick={() => handleNavigation(item.path)}
+                                                className="w-full border-l-2 border-transparent px-8 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.15em] text-[#333] transition-all duration-300 hover:border-[#a68a4c] hover:bg-[#f2e8d5]/50 hover:text-[#a68a4c]"
                                             >
-                                                {typeof item === 'string' ? item : item.name}
+                                                {item.name}
                                             </button>
                                         ))}
                                     </div>
@@ -99,21 +120,40 @@ const Header: React.FC = () => {
                     ))}
                 </nav>
 
-                {/* Right Actions */}
-                <div className="ml-4 hidden items-center gap-2 md:flex">
-                    <button className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D8C8AC] bg-white/70 text-[#5D4634] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-[#C89B3C] hover:bg-[#FBF6EF] hover:text-[#B88932] focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/70">
-                        <span className="material-symbols-outlined text-[16px] font-light">search</span>
+                {/* Utility Icons */}
+                <div className="hidden md:flex items-center space-x-5">
+                    {/* Search */}
+                    <button className="text-[#a68a4c] hover:opacity-70 transition-opacity">
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+                        </svg>
                     </button>
-                    <button className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#D8C8AC] bg-white/70 text-[#5D4634] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-[#C89B3C] hover:bg-[#FBF6EF] hover:text-[#B88932] focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/70">
-                        <span className="material-symbols-outlined text-[16px] font-light">shopping_bag</span>
-                        <span className="absolute -right-1 -top-1 flex h-4 w-4 scale-90 items-center justify-center rounded-full bg-[#C89B3C] text-[9px] font-bold text-white">2</span>
+
+                    {/* Shopping Bag */}
+                    <button className="text-[#a68a4c] relative hover:opacity-70 transition-opacity">
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+                        </svg>
+                        <span className="absolute -top-1 -right-1.5 bg-[#a68a4c] text-white rounded-full w-4 h-4 flex items-center justify-center text-[0.6rem] font-bold">
+                            3
+                        </span>
+                    </button>
+
+                    {/* User Profile */}
+                    <button className="text-[#a68a4c] hover:opacity-70 transition-opacity">
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+                        </svg>
                     </button>
                 </div>
 
                 {/* Mobile Menu Toggle */}
-                <button className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D8C8AC] bg-white/70 text-[#5D4634] transition-colors hover:border-[#C89B3C] hover:bg-[#FBF6EF] hover:text-[#B88932] focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/70 lg:hidden">
-                    <span className="material-symbols-outlined text-2xl">menu</span>
+                <button className="flex h-10 w-10 items-center justify-center text-[#a68a4c] hover:opacity-70 transition-opacity lg:hidden">
+                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+                    </svg>
                 </button>
+
             </div>
         </header>
     );

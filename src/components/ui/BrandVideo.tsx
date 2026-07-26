@@ -33,7 +33,7 @@ const BrandVideo: React.FC = () => {
                     </div>
 
                     <div className="mt-8 grid gap-4 md:grid-cols-[0.8fr_1fr] md:items-end">
-                        <h2 className="font-serif text-4xl leading-tight text-white md:text-6xl">
+                        <h2 className="font-sans text-4xl leading-tight text-white md:text-6xl">
                             The DRoyalCore Journey
                         </h2>
                         <p className="max-w-2xl text-sm leading-7 text-white/60 md:text-base">

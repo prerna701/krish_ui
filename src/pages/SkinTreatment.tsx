@@ -5,6 +5,7 @@ import { useSEO } from '../hooks/useSEO';
 import { useAppContext } from '../context/AppContext';
 import { UI_STRINGS, TIME_SLOTS, CALENDAR_DAYS } from '../constants/uiContent';
 import BeforeAfter from '../components/ui/BeforeAfter';
+import GlossyButton from '../components/ui/GlossyButton';
 
 const SkinTreatment: React.FC = memo(() => {
     const { id } = useParams<{ id: string }>();
@@ -52,7 +53,7 @@ const SkinTreatment: React.FC = memo(() => {
     if (!treatment) {
         return (
             <div className="flex min-h-screen flex-col items-center justify-center bg-[#FDFBF7] text-[#3A2D23]">
-                <h1 className="font-cinzel text-3xl font-bold mb-4">Treatment Not Found</h1>
+                <h1 className="font-sans text-3xl font-bold mb-4">Treatment Not Found</h1>
                 <button onClick={() => navigate('/treatments')} className="text-[#D9A577] underline">Return to Treatments</button>
             </div>
         );
@@ -79,11 +80,11 @@ const SkinTreatment: React.FC = memo(() => {
                 <div className="mx-auto max-w-6xl px-6 lg:px-8 mb-16">
                     <div className="flex flex-col lg:flex-row gap-12 items-center">
                         <div className="w-full lg:w-1/2 space-y-6">
-                            <h1 className="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-bold text-[#3A2D23] leading-tight">
+                            <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold text-[#3A2D23] leading-tight">
                                 {treatment.title}
                             </h1>
                             <div className="h-1 w-20 bg-[#D9A577]"></div>
-                            <p className="font-cormorant text-xl md:text-2xl italic text-[#5D4634] leading-relaxed">
+                            <p className="font-sans text-xl md:text-2xl italic text-[#5D4634] leading-relaxed">
                                 {treatment.about}
                             </p>
                         </div>
@@ -102,7 +103,7 @@ const SkinTreatment: React.FC = memo(() => {
                 {/* Sessions Banner */}
                 <div className="bg-[#3A2D23] py-8 px-6 text-center shadow-inner mb-16">
                     <p className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#D9A577] mb-2">Treatment Protocol</p>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#F2E9D8]">
+                    <h3 className="font-sans text-2xl sm:text-3xl font-semibold text-[#F2E9D8]">
                         {treatment.sessions}
                     </h3>
                 </div>
@@ -114,7 +115,7 @@ const SkinTreatment: React.FC = memo(() => {
                         <div className="bg-white rounded-3xl p-10 shadow-lg border border-[#E7D8BF]">
                             <div className="flex items-center mb-6">
                                 <span className="material-symbols-outlined text-3xl text-[#D9A577] mr-4">target</span>
-                                <h2 className="font-cinzel text-2xl font-bold text-[#3A2D23]">Best For</h2>
+                                <h2 className="font-sans text-2xl font-bold text-[#3A2D23]">Best For</h2>
                             </div>
                             <ul className="space-y-4">
                                 {treatment.bestFor.map((item, idx) => (
@@ -130,7 +131,7 @@ const SkinTreatment: React.FC = memo(() => {
                         <div className="bg-white rounded-3xl p-10 shadow-lg border border-[#E7D8BF]">
                             <div className="flex items-center mb-6">
                                 <span className="material-symbols-outlined text-3xl text-[#D9A577] mr-4">auto_awesome</span>
-                                <h2 className="font-cinzel text-2xl font-bold text-[#3A2D23]">Key Benefits</h2>
+                                <h2 className="font-sans text-2xl font-bold text-[#3A2D23]">Key Benefits</h2>
                             </div>
                             <ul className="space-y-4">
                                 {treatment.benefits.map((item, idx) => (
@@ -147,8 +148,8 @@ const SkinTreatment: React.FC = memo(() => {
                 {/* Results Section */}
                 <div className="mb-24">
                     <div className="text-center mb-8 px-4">
-                        <h2 className="font-cinzel text-3xl md:text-4xl font-bold text-[#3A2D23]">Transformative Results</h2>
-                        <p className="font-cormorant text-xl italic text-[#8B7A66] mt-3">See the difference our {treatment.title.toLowerCase()} makes.</p>
+                        <h2 className="font-sans text-3xl md:text-4xl font-bold text-[#3A2D23]">Transformative Results</h2>
+                        <p className="font-sans text-xl italic text-[#8B7A66] mt-3">See the difference our {treatment.title.toLowerCase()} makes.</p>
                     </div>
                     <BeforeAfter onViewAll={() => navigate('/results')} />
                 </div>
@@ -156,8 +157,8 @@ const SkinTreatment: React.FC = memo(() => {
                 {/* Client Review Section */}
                 <div className="mx-auto max-w-4xl px-6 lg:px-8 mb-24">
                     <div className="relative bg-[#F2E9D8] rounded-3xl p-10 md:p-14 text-center shadow-md">
-                        <span className="absolute top-6 left-1/2 -translate-x-1/2 text-6xl text-[#D9A577]/30 font-serif leading-none">"</span>
-                        <p className="relative z-10 font-cormorant text-2xl md:text-3xl italic text-[#3A2D23] leading-relaxed mt-4">
+                        <span className="absolute top-6 left-1/2 -translate-x-1/2 text-6xl text-[#D9A577]/30 font-sans leading-none">"</span>
+                        <p className="relative z-10 font-sans text-2xl md:text-3xl italic text-[#3A2D23] leading-relaxed mt-4">
                             "The {treatment.title} completely changed my skin. The clinic's approach was highly professional, and they set very realistic expectations. After my sessions, the results were even better than I hoped!"
                         </p>
                         <div className="mt-8 flex items-center justify-center flex-col">
@@ -173,13 +174,13 @@ const SkinTreatment: React.FC = memo(() => {
 
                 {/* Call to Action - Launching the booking wizard */}
                 <div className="text-center px-4">
-                    <p className="text-[#8B7A66] mb-6 font-cormorant text-xl italic">Ready for your consultation?</p>
-                    <button
+                    <p className="text-[#8B7A66] mb-6 font-sans text-xl italic">Ready for your consultation?</p>
+                    <GlossyButton
                         onClick={handleStepOne}
-                        className="inline-flex items-center justify-center rounded-full bg-[#3A2D23] px-10 py-4 text-sm font-bold uppercase tracking-widest text-[#F2E9D8] shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#251D16] hover:shadow-2xl cursor-pointer"
+                        className="w-full sm:w-auto"
                     >
-                        Book Your Appointment
-                    </button>
+                        Book Consultation
+                    </GlossyButton>
                 </div>
             </div>
         );

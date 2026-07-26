@@ -5,7 +5,9 @@ const ClinicGallery: React.FC = memo(() => {
     const { clinicGallery } = UI_STRINGS;
 
     return (
-        <section className="bg-white py-24 px-6 overflow-hidden">
+       <section
+  className="bg-gradient-to-br from-[#F2E9D8] via-[#EADBCA] to-[#D9A577] py-16 px-6"
+>
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-20 space-y-4">

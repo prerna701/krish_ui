@@ -60,7 +60,9 @@ const TreatmentSubPageLayout: React.FC<TreatmentSubPageLayoutProps> = memo(({
     }
 
     return (
-        <div className="bg-cream min-h-screen selection:bg-primary/30">
+       <section
+  className="bg-gradient-to-br from-[#F2E9D8] via-[#EADBCA] to-[#D9A577] py-16 px-6"
+>
             {/* Standardized Header */}
             <header className="fixed top-0 left-0 right-0 z-50 bg-background-dark h-16 flex items-center px-6 border-b border-white/5 shadow-2xl backdrop-blur-md bg-opacity-95">
                 <button
@@ -113,7 +115,7 @@ const TreatmentSubPageLayout: React.FC<TreatmentSubPageLayoutProps> = memo(({
                     </p>
                 </div>
             </main>
-        </div>
+        </section>
     );
 });
 

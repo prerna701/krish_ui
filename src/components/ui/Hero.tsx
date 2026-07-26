@@ -1,5 +1,6 @@
 import React from "react";
 import heroVideo from "../../assets/processed_1784880738109-GpcEPHYY-0 (1).mp4.mp4";
+import GlossyButton from "./GlossyButton";
 
 const Hero: React.FC = () => {
     return (
@@ -25,10 +26,10 @@ const Hero: React.FC = () => {
                 
                 {/* Minimalist Branding */}
                 <div className="mb-10 text-center animate-fade-in-up">
-                    <h1 className="font-cinzel text-4xl font-bold tracking-[0.15em] text-[#3A2D23] sm:text-5xl md:text-6xl drop-shadow-sm">
+                    <h1 className="font-sans text-4xl font-bold tracking-[0.15em] text-[#3A2D23] sm:text-5xl md:text-6xl drop-shadow-sm">
                         De ROYAL Kore Wholesale Market and  treatment protocal center
                     </h1>
-                    <p className="mt-2 font-cormorant text-xl italic tracking-widest text-[#5C4535] sm:text-2xl drop-shadow-sm">
+                    <p className="mt-2 font-sans text-xl italic tracking-widest text-[#5C4535] sm:text-2xl drop-shadow-sm">
                         Solution for all types of skin problems
                     </p>
                 </div>
@@ -62,12 +63,9 @@ const Hero: React.FC = () => {
 
                 {/* Call to Action */}
                 <div className="mt-12 animate-fade-in-up delay-300">
-                     <a
-                        href="/collection"
-                        className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#3A2D23] px-10 py-4 font-sans-clean text-xs font-bold uppercase tracking-[0.2em] text-[#F2E9D8] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#251D16] hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#D9A577] focus:ring-offset-2 focus:ring-offset-[#F2E9D8]"
-                    >
-                        EXPLORE THE COLLECTION
-                    </a>
+                    <GlossyButton onClick={() => window.location.href = '/collection'}>
+                        Discover 
+                    </GlossyButton>
                 </div>
 
             </div>
