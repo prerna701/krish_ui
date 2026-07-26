@@ -4,7 +4,7 @@ import GlossyButton from "./GlossyButton";
 
 const Hero: React.FC = () => {
     return (
-        <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#F2E9D8] via-[#EADBCA] to-[#D9A577] py-16 px-4 sm:px-6 lg:px-8">
+        <section className="relative flex h-[calc(100vh-90px)] flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#F2E9D8] via-[#EADBCA] to-[#D9A577] py-8 px-4 sm:px-6 lg:px-8">
             
             {/* Elegant Background Texture Overlay */}
             <div className="pointer-events-none absolute inset-0 z-0 opacity-10 mix-blend-overlay">
@@ -25,17 +25,17 @@ const Hero: React.FC = () => {
             <div className="relative z-10 flex w-full max-w-6xl flex-col items-center">
                 
                 {/* Minimalist Branding */}
-                <div className="mb-10 text-center animate-fade-in-up">
-                    <h1 className="font-sans text-4xl font-bold tracking-[0.15em] text-[#3A2D23] sm:text-5xl md:text-6xl drop-shadow-sm">
-                        De ROYAL Kore Wholesale Market and  treatment protocal center
+                <div className="mb-8 text-center animate-fade-in-up px-4">
+                    <h1 className="font-sans mb-4 text-4xl font-bold tracking-[0.1em] text-[#3A2D23] sm:text-3xl md:text-4xl drop-shadow-sm max-w-4xl mx-auto leading-tight">
+                        De ROYAL Kore Wholesale Market and treatment protocol center
                     </h1>
-                    <p className="mt-2 font-sans text-xl italic tracking-widest text-[#5C4535] sm:text-2xl drop-shadow-sm">
+                    <p className="mt-4 font-sans text-lg italic tracking-widest text-[#5C4535] sm:text-xl drop-shadow-sm">
                         Solution for all types of skin problems
                     </p>
                 </div>
 
                 {/* Framed Video Container */}
-                <div className="group relative w-full aspect-video rounded-[32px] bg-[#F8F3EA] p-3 shadow-[0_30px_60px_rgba(58,45,35,0.25)] ring-1 ring-white/60 transition-all duration-700 hover:shadow-[0_40px_80px_rgba(58,45,35,0.35)] animate-fade-in-up delay-200">
+                <div className="group relative w-full max-w-4xl mx-auto h-[35vh] sm:h-[40vh] md:h-[45vh] rounded-[32px] bg-[#F8F3EA] p-2 sm:p-3 shadow-[0_30px_60px_rgba(58,45,35,0.25)] ring-1 ring-white/60 transition-all duration-700 hover:shadow-[0_40px_80px_rgba(58,45,35,0.35)] animate-fade-in-up delay-200 flex-shrink-0">
                     
                     <div className="relative h-full w-full overflow-hidden rounded-[24px] bg-black shadow-inner">
                         <video
@@ -62,7 +62,7 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* Call to Action */}
-                <div className="mt-12 animate-fade-in-up delay-300">
+                <div className="mt-4 sm:mt-8 animate-fade-in-up delay-300 flex-shrink-0">
                     <GlossyButton onClick={() => window.location.href = '/collection'}>
                         Discover 
                     </GlossyButton>
