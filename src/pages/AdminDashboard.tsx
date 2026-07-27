@@ -2,6 +2,7 @@ import React, { useState, useReducer, useEffect } from 'react';
 import { apiClient } from '../services/apiClient';
 import { BeforeAfterCase } from '../types';
 import { clearAdminSession, getStoredAdminSession, resolveAdminRole, saveAdminSession } from '../utils/adminAuth';
+import { normalizeBeforeAfterCases } from '../services/beforeAfterService';
 
 interface CaseForm {
     id: number;
@@ -17,14 +18,23 @@ type Action =
   | { type: 'REMOVE_CASE'; id: number }
   | { type: 'UPDATE_CASE'; id: number; field: string; value: any }
   | { type: 'TOGGLE_NEW_CATEGORY'; id: number; isNew: boolean }
-  | { type: 'RESET_FORM'; defaultIsNew: boolean };
+  | { type: 'RESET_FORM'; defaultIsNew: boolean; defaultCategory?: string };
 
-const initialCases: CaseForm[] = [{ id: Date.now(), category: '', isNewCategory: true, label: '', beforeFile: null, afterFile: null }];
+const createEmptyCase = (isNewCategory = true, category = ''): CaseForm => ({
+  id: Date.now() + Math.floor(Math.random() * 10000),
+  category,
+  isNewCategory,
+  label: '',
+  beforeFile: null,
+  afterFile: null,
+});
+
+const initialCases: CaseForm[] = [createEmptyCase()];
 
 function formReducer(state: CaseForm[], action: Action): CaseForm[] {
   switch (action.type) {
     case 'ADD_CASE':
-      return [...state, { id: Date.now(), category: '', isNewCategory: state.length > 0 ? state[0].isNewCategory : true, label: '', beforeFile: null, afterFile: null }];
+      return [...state, createEmptyCase(state.length > 0 ? state[0].isNewCategory : true)];
     case 'REMOVE_CASE':
       return state.filter(c => c.id !== action.id);
     case 'UPDATE_CASE':
@@ -32,7 +42,7 @@ function formReducer(state: CaseForm[], action: Action): CaseForm[] {
     case 'TOGGLE_NEW_CATEGORY':
       return state.map(c => c.id === action.id ? { ...c, isNewCategory: action.isNew, category: '' } : c);
     case 'RESET_FORM':
-      return [{ id: Date.now(), category: '', isNewCategory: action.defaultIsNew, label: '', beforeFile: null, afterFile: null }];
+      return [createEmptyCase(action.defaultIsNew, action.defaultCategory || '')];
     default:
       return state;
   }
@@ -60,13 +70,15 @@ const AdminDashboard: React.FC = () => {
     useEffect(() => {
         if (token && isAdmin) {
             // Fetch categories for the select dropdown
-            apiClient.getBeforeAfterCases().then(data => {
-                const cats = Array.from(new Set(data.map((item: BeforeAfterCase) => item.category))).filter(Boolean) as string[];
+            apiClient.getBeforeAfterCases().then(payload => {
+                const data = normalizeBeforeAfterCases(payload);
+                const cats = Array.from(new Set(data.map((item: BeforeAfterCase) => item.category?.trim()).filter(Boolean))) as string[];
                 setExistingCategories(cats);
-                if (cats.length > 0) {
-                    dispatch({ type: 'RESET_FORM', defaultIsNew: false });
-                    dispatch({ type: 'UPDATE_CASE', id: initialCases[0].id, field: 'category', value: cats[0] });
-                }
+                dispatch({
+                    type: 'RESET_FORM',
+                    defaultIsNew: cats.length === 0,
+                    defaultCategory: cats[0] || '',
+                });
             }).catch(console.error);
         }
     }, [token, isAdmin]);
@@ -108,7 +120,7 @@ const AdminDashboard: React.FC = () => {
         // Validation
         for (let i = 0; i < cases.length; i++) {
             const c = cases[i];
-            if (!c.category || !c.label || !c.beforeFile || !c.afterFile) {
+            if (!c.category.trim() || !c.label.trim() || !c.beforeFile || !c.afterFile) {
                 setStatus(`Please provide all fields for case #${i + 1}`);
                 return;
             }
@@ -120,23 +132,22 @@ const AdminDashboard: React.FC = () => {
             // Upload sequentially
             for (const c of cases) {
                 const formData = new FormData();
-                formData.append('category', c.category);
-                formData.append('label', c.label);
+                formData.append('category', c.category.trim());
+                formData.append('label', c.label.trim());
                 formData.append('before', c.beforeFile!);
                 formData.append('after', c.afterFile!);
                 await apiClient.uploadBeforeAfterCase(formData);
             }
             setStatus('Success! All cases have been uploaded.');
+            window.dispatchEvent(new Event('before-after-updated'));
             
             // Refresh categories
-            const data = await apiClient.getBeforeAfterCases();
-            const cats = Array.from(new Set(data.map((item: BeforeAfterCase) => item.category))).filter(Boolean) as string[];
+            const payload = await apiClient.getBeforeAfterCases();
+            const data = normalizeBeforeAfterCases(payload);
+            const cats = Array.from(new Set(data.map((item: BeforeAfterCase) => item.category?.trim()).filter(Boolean))) as string[];
             setExistingCategories(cats);
             
-            dispatch({ type: 'RESET_FORM', defaultIsNew: cats.length === 0 });
-            if (cats.length > 0) {
-                // Pre-select first category for the new reset form (we have to do it implicitly or dispatch again, but since id changes, let's just let user select or default to empty if not handled perfectly, wait we can just let select default to empty option)
-            }
+            dispatch({ type: 'RESET_FORM', defaultIsNew: cats.length === 0, defaultCategory: cats[0] || '' });
 
         } catch (err: any) {
             setStatus(err.message || 'Upload failed');

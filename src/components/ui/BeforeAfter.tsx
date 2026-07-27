@@ -44,23 +44,30 @@ const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll }) => {
                 </div>
 
                 {categories.length > 1 && (
-                    <div className="mb-10 flex flex-wrap justify-center gap-3">
-                        {categories.map((cat) => (
-                            <button
-                                key={cat}
-                                onClick={() => {
-                                    setActiveCategory(cat);
+                    <div className="mb-10 flex w-full max-w-xs flex-col items-center gap-3">
+                        <label htmlFor="before-after-category" className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#7a4b24]">
+                            Filter by Category
+                        </label>
+                        <div className="relative w-full">
+                            <select
+                                id="before-after-category"
+                                value={activeCategory}
+                                onChange={(event) => {
+                                    setActiveCategory(event.target.value);
                                     setShowAll(false);
                                 }}
-                                className={`rounded-full border px-5 py-2 text-sm font-semibold transition-all ${
-                                    activeCategory === cat
-                                        ? 'border-[#111111] bg-[#111111] text-white shadow-lg'
-                                        : 'border-[#111111]/10 bg-white/70 text-[#111111] hover:bg-white'
-                                }`}
+                                className="w-full appearance-none rounded-2xl border border-[#111111]/10 bg-white px-5 py-3 pr-12 text-sm font-semibold text-[#111111] shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-all focus:border-[#111111] focus:outline-none"
                             >
-                                {cat}
-                            </button>
-                        ))}
+                                {categories.map((cat) => (
+                                    <option key={cat} value={cat}>
+                                        {cat === 'All' ? 'View All Results' : cat}
+                                    </option>
+                                ))}
+                            </select>
+                            <span className="material-symbols-outlined pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7a4b24]">
+                                expand_more
+                            </span>
+                        </div>
                     </div>
                 )}
 

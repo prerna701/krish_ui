@@ -29,7 +29,7 @@ const handleResponse = async (response: Response) => {
     if (!response.ok) {
         throw new Error(data?.message || `API Error: ${response.status} ${response.statusText}`);
     }
-    return data;
+    return data?.data ?? data;
 };
 
 export const apiClient = {
@@ -49,9 +49,10 @@ export const apiClient = {
      * Get all Before & After cases
      */
     getBeforeAfterCases: async () => {
-        const response = await fetch(`${BASE_URL}/before-after`, {
+        const response = await fetch(`${BASE_URL}/before-after?t=${Date.now()}`, {
             method: 'GET',
-            headers: getHeaders()
+            headers: getHeaders(),
+            cache: 'no-store'
         });
         return handleResponse(response);
     },
