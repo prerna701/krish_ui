@@ -36,11 +36,11 @@ const FAQSection: React.FC = () => {
   };
 
   return (
-    <section className="bg-cream py-20 px-6">
+    <section className="flex min-h-screen items-center bg-cream px-6 py-12 sm:min-h-[100svh] lg:py-16">
       <div className="max-w-4xl mx-auto">
 
         {/* Section Heading */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 lg:mb-10">
           <h2 className="text-slate-950 text-3xl md:text-4xl font-bold relative inline-block">
             Frequently Asked Questions
             <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-20 h-1 bg-primary rounded-full"></span>
@@ -48,7 +48,7 @@ const FAQSection: React.FC = () => {
         </div>
 
         {/* Accordion Container */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           {faqData.map((item, index) => {
             const isOpen = openIndex === index;
 
@@ -60,7 +60,7 @@ const FAQSection: React.FC = () => {
                 {/* Question Header */}
                 <button
                   onClick={() => toggleFAQ(index)}
-                  className={`w-full flex items-center justify-between p-5 text-left transition-all duration-300 ${isOpen
+                  className={`w-full flex items-center justify-between gap-4 p-4 text-left transition-all duration-300 md:p-5 ${isOpen
                       ? 'bg-slate-950 text-primary'
                       : 'bg-cream/50 text-slate-950 hover:bg-cream'
                     }`}
@@ -86,7 +86,7 @@ const FAQSection: React.FC = () => {
                     }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="p-5 text-sm md:text-base text-gray-700 bg-white leading-relaxed border-t border-primary/10">
+                    <div className="p-4 text-sm md:text-base text-gray-700 bg-white leading-relaxed border-t border-primary/10 md:p-5">
                       {item.answer}
                     </div>
                   </div>

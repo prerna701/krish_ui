@@ -1,16 +1,20 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { treatmentsData } from '../data/treatmentsData';
+import { useTreatments } from '../hooks/useTreatments';
 import { useSEO } from '../hooks/useSEO';
 
 const TreatmentsList: React.FC = () => {
     const navigate = useNavigate();
-    const treatments = Object.values(treatmentsData);
+    const { treatments, loading } = useTreatments();
 
     useSEO({
         title: 'Premium Treatments',
         description: 'Explore our comprehensive range of luxury skin and body treatments.'
     });
+
+    if (loading) {
+        return <div className="min-h-screen bg-[#FDFBF7] flex justify-center items-center text-xl text-[#3A2D23]">Loading treatments...</div>;
+    }
 
     return (
         <div className="min-h-screen bg-[#FDFBF7] pt-32 pb-20">
@@ -29,8 +33,8 @@ const TreatmentsList: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {treatments.map((treatment) => (
                         <div
-                            key={treatment.id}
-                            onClick={() => navigate(`/treatment/${treatment.id}`)}
+                            key={treatment._id}
+                            onClick={() => navigate(`/treatment/${treatment.slug || treatment._id}`)}
                             className="group cursor-pointer bg-white rounded-3xl overflow-hidden shadow-lg border border-[#E7D8BF] transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl flex flex-col"
                         >
                             {/* Image Container */}

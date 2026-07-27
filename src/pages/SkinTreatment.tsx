@@ -1,18 +1,32 @@
-import React, { useState, useMemo, useCallback, memo } from 'react';
+import React, { useState, useEffect, useCallback, memo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { treatmentsData } from '../data/treatmentsData';
 import { useSEO } from '../hooks/useSEO';
 import { useAppContext } from '../context/AppContext';
 import { UI_STRINGS, TIME_SLOTS, CALENDAR_DAYS } from '../constants/uiContent';
 import BeforeAfter from '../components/ui/BeforeAfter';
 import GlossyButton from '../components/ui/GlossyButton';
+import { apiClient } from '../services/apiClient';
+import { Treatment } from '../types';
 
 const SkinTreatment: React.FC = memo(() => {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
     const { setUserData } = useAppContext();
 
-    const treatment = useMemo(() => (id ? treatmentsData[id] : null), [id]);
+    const [treatment, setTreatment] = useState<Treatment | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        if (!id) return;
+        setLoading(true);
+        apiClient.getTreatment(id)
+            .then(data => setTreatment(data))
+            .catch(err => {
+                console.error(err);
+                setTreatment(null);
+            })
+            .finally(() => setLoading(false));
+    }, [id]);
 
     const [step, setStep] = useState(0);
     const [activeTab, setActiveTab] = useState<'protocol' | 'benefits' | 'bestFor'>('protocol');
@@ -51,11 +65,19 @@ const SkinTreatment: React.FC = memo(() => {
 
     const handleStepOne = useCallback(() => setStep(1), []);
 
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-[#FDFBF7]">
+                <h1 className="text-2xl text-[#3A2D23]">Loading details...</h1>
+            </div>
+        );
+    }
+
     if (!treatment) {
         return (
-            <div className="flex min-h-screen flex-col items-center justify-center bg-[#FDFBF7] text-[#3A2D23]">
-                <h1 className="font-sans text-3xl font-bold mb-4">Treatment Not Found</h1>
-                <button onClick={() => navigate('/treatments')} className="text-[#D9A577] underline">Return to Treatments</button>
+            <div className="min-h-screen flex flex-col items-center justify-center bg-[#FDFBF7]">
+                <h1 className="text-3xl font-bold text-[#3A2D23] mb-4">Treatment Not Found</h1>
+                <GlossyButton onClick={handleBack}>Return to Treatments</GlossyButton>
             </div>
         );
     }

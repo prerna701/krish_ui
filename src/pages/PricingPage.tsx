@@ -1,5 +1,6 @@
 import React from 'react';
 import { useSEO } from '../hooks/useSEO';
+import { useTreatments } from '../hooks/useTreatments';
 
 const pricingData = [
   { treatment: 'Pigmentation & Melasma (Basic)', price: '₹3,500' },
@@ -30,6 +31,19 @@ const PricingPage: React.FC = () => {
         description: 'Transparent pricing for all our premium skin clinic treatments.'
     });
 
+    const { treatments, loading } = useTreatments();
+
+    // Combine static pricing with dynamic treatments from Admin panel
+    const dynamicPricing = treatments.map(t => ({
+        treatment: t.title,
+        price: String(t.price).startsWith('₹') ? t.price : `₹${t.price}`
+    }));
+
+    // Filter out dynamic treatments that might exactly match a static one to avoid exact duplicates
+    const filteredDynamic = dynamicPricing.filter(dp => !pricingData.find(sp => sp.treatment === dp.treatment));
+    
+    const combinedPricing = [...filteredDynamic, ...pricingData];
+
     return (
         <div className="min-h-screen bg-[#FDFBF7] pt-32 pb-20 px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-4xl">
@@ -51,12 +65,18 @@ const PricingPage: React.FC = () => {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-[#F2E9D8]">
-                            {pricingData.map((item, index) => (
-                                <tr key={index} className="transition-colors hover:bg-[#F8F1E6]/50">
-                                    <td className="px-8 py-5 font-sans text-[15px] text-[#5D4634]">{item.treatment}</td>
-                                    <td className="px-8 py-5 font-sans text-lg font-semibold text-[#8A6423] text-right">{item.price}</td>
+                            {loading ? (
+                                <tr>
+                                    <td colSpan={2} className="px-8 py-10 text-center text-[#5D4634]">Loading current pricing...</td>
                                 </tr>
-                            ))}
+                            ) : (
+                                combinedPricing.map((item, index) => (
+                                    <tr key={index} className="transition-colors hover:bg-[#F8F1E6]/50">
+                                        <td className="px-8 py-5 font-sans text-[15px] text-[#5D4634]">{item.treatment}</td>
+                                        <td className="px-8 py-5 font-sans text-lg font-semibold text-[#8A6423] text-right">{item.price}</td>
+                                    </tr>
+                                ))
+                            )}
                         </tbody>
                     </table>
                 </div>

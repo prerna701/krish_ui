@@ -69,5 +69,64 @@ export const apiClient = {
             body: formData
         });
         return handleResponse(response);
+    },
+
+    /**
+     * Get all Treatments
+     */
+    getTreatments: async () => {
+        const response = await fetch(`${BASE_URL}/treatments?t=${Date.now()}`, {
+            method: 'GET',
+            headers: getHeaders(),
+            cache: 'no-store'
+        });
+        return handleResponse(response);
+    },
+
+    /**
+     * Get single Treatment
+     */
+    getTreatment: async (idOrSlug: string) => {
+        const response = await fetch(`${BASE_URL}/treatments/${idOrSlug}?t=${Date.now()}`, {
+            method: 'GET',
+            headers: getHeaders(),
+            cache: 'no-store'
+        });
+        return handleResponse(response);
+    },
+
+    /**
+     * Create Treatment
+     */
+    createTreatment: async (formData: FormData) => {
+        const response = await fetch(`${BASE_URL}/treatments`, {
+            method: 'POST',
+            headers: getHeaders(true),
+            body: formData
+        });
+        return handleResponse(response);
+    },
+
+    /**
+     * Update Treatment
+     */
+    updateTreatment: async (id: string, formData: FormData) => {
+        const response = await fetch(`${BASE_URL}/treatments/${id}`, {
+            method: 'PUT',
+            headers: getHeaders(true),
+            body: formData
+        });
+        return handleResponse(response);
+    },
+
+    /**
+     * Delete Treatment
+     */
+    deleteTreatment: async (id: string) => {
+        const response = await fetch(`${BASE_URL}/treatments/${id}`, {
+            method: 'DELETE',
+            headers: getHeaders()
+        });
+        return handleResponse(response);
     }
 };

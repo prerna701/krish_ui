@@ -34,8 +34,8 @@ const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll, miniHeader }) => {
     };
 
     return (
-        <section className={`w-full bg-gradient-to-br from-[#f4ebdf] via-[#e9d9c0] to-[#d8a87c] px-6 ${miniHeader ? 'py-8' : 'py-16 sm:py-20 lg:py-24'}`}>
-            <div className="mx-auto flex max-w-7xl flex-col items-center">
+        <section className={`w-full bg-gradient-to-br from-[#f4ebdf] via-[#e9d9c0] to-[#d8a87c] px-6 ${miniHeader ? 'py-8 min-h-[90vh] sm:min-h-screen flex flex-col justify-center' : 'py-16 sm:py-20 lg:py-24'}`}>
+            <div className="mx-auto flex w-full max-w-7xl flex-col items-center">
                 {!miniHeader ? (
                     <div className="mb-10 max-w-2xl text-center">
                         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-[#7a4b24]">Transformations</p>

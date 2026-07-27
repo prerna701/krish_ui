@@ -3,6 +3,7 @@ import { apiClient } from '../services/apiClient';
 import { BeforeAfterCase } from '../types';
 import { clearAdminSession, getStoredAdminSession, resolveAdminRole, saveAdminSession } from '../utils/adminAuth';
 import { normalizeBeforeAfterCases } from '../services/beforeAfterService';
+import { AdminTreatments } from '../components/admin/AdminTreatments';
 
 interface CaseForm {
     id: number;
@@ -212,6 +213,12 @@ const AdminDashboard: React.FC = () => {
                     >
                         Before &amp; After
                     </button>
+                    <button 
+                        className={`text-left p-3 rounded transition-colors ${activeTab === 'treatments' ? 'bg-[#4a3f36]' : 'hover:bg-[#3a312a]'}`}
+                        onClick={() => setActiveTab('treatments')}
+                    >
+                        Treatments
+                    </button>
                 </div>
                 <div className="p-4 border-t border-gray-700">
                     <button 
@@ -223,13 +230,42 @@ const AdminDashboard: React.FC = () => {
                 </div>
             </div>
 
-            {/* Main Content */}
-            <div className="flex-1 p-8 overflow-y-auto">
+            {/* Main Content Area */}
+            <div className="flex-1 p-8 overflow-y-auto relative">
+                {status && (
+                    <div className="fixed top-4 right-4 bg-gray-800 text-white p-4 rounded shadow-lg z-50 animate-fade-in-up flex items-center gap-3">
+                        {status.includes('Uploading') ? (
+                            <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                        ) : status.includes('Success') ? (
+                            <span className="material-symbols-outlined text-green-400">check_circle</span>
+                        ) : (
+                            <span className="material-symbols-outlined text-red-400">error</span>
+                        )}
+                        <span className="font-medium">{status}</span>
+                    </div>
+                )}
+
                 {activeTab === 'dashboard' && (
                     <div>
-                        <h2 className="text-3xl font-bold text-gray-800 mb-6">Welcome to the Admin Dashboard</h2>
-                        <p className="text-gray-600">Select an option from the sidebar to manage your site content.</p>
+                        <h2 className="text-3xl font-bold text-gray-800 mb-2">Welcome, Admin</h2>
+                        <p className="text-gray-600 mb-8">Select a module from the sidebar to manage content.</p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-center items-center text-center cursor-pointer hover:shadow-md transition-shadow" onClick={() => setActiveTab('before-after')}>
+                                <span className="material-symbols-outlined text-4xl text-[#D9A577] mb-3">compare</span>
+                                <h3 className="text-xl font-bold text-gray-800">Before &amp; After</h3>
+                                <p className="text-sm text-gray-500 mt-2">Manage success stories and transformations.</p>
+                            </div>
+                            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-center items-center text-center cursor-pointer hover:shadow-md transition-shadow" onClick={() => setActiveTab('treatments')}>
+                                <span className="material-symbols-outlined text-4xl text-[#D9A577] mb-3">spa</span>
+                                <h3 className="text-xl font-bold text-gray-800">Treatments</h3>
+                                <p className="text-sm text-gray-500 mt-2">Manage clinic treatments and protocols.</p>
+                            </div>
+                        </div>
                     </div>
+                )}
+                
+                {activeTab === 'treatments' && (
+                    <AdminTreatments />
                 )}
 
                 {activeTab === 'before-after' && (
