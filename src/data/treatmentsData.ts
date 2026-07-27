@@ -9,6 +9,7 @@ export interface Treatment {
     price: string;
     duration: string;
     subtitle?: string;
+    protocol: string;
 }
 
 export const treatmentsData: Record<string, Treatment> = {
@@ -21,7 +22,8 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1–2 Sessions (depending on skin condition)",
         image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80",
         price: "250.00",
-        duration: "60 Mins"
+        duration: "60 Mins",
+        protocol: "The treatment begins with a thorough skin analysis to determine the depth of pigmentation. A specialized medical-grade peel or laser is then applied to target melanin deposits in the skin. The procedure is painless and takes about 60 minutes. Post-treatment, a soothing mask and SPF are applied. Visible reduction in dark spots can be seen within the first two weeks as the skin gently exfoliates and renews itself."
     },
     "korean-glass-skin": {
         id: "korean-glass-skin",
@@ -32,7 +34,8 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1 Session (Recommended: 2 sessions for longer-lasting results)",
         image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80",
         price: "285.00",
-        duration: "90 Mins"
+        duration: "90 Mins",
+        protocol: "This multi-step facial starts with double cleansing and gentle exfoliation to remove dead skin cells. Next, we infuse potent hydrating serums containing hyaluronic acid and peptides using micro-channeling or ultrasound technology. This deeply hydrates the skin, plumping it from within. We finish with a cooling gel mask and LED light therapy to lock in moisture, leaving you with an instant, reflective glass-like glow."
     },
     "permanent-whitening": {
         id: "permanent-whitening",
@@ -43,7 +46,8 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1–2 Sessions",
         image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=800&q=80",
         price: "299.00",
-        duration: "60 Mins"
+        duration: "60 Mins",
+        protocol: "Our brightening protocol utilizes advanced active ingredients like glutathione, vitamin C, and alpha arbutin. The treatment involves a careful topical application combined with advanced delivery systems (such as electroporation) to ensure maximum absorption into the deeper skin layers. This suppresses melanin production safely and progressively over a few sessions, leading to a long-lasting, even, and brighter complexion."
     },
     "tanning-removal": {
         id: "tanning-removal",
@@ -54,7 +58,8 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1 Session (Severe tanning may require 2 sessions)",
         image: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=800&q=80",
         price: "150.00",
-        duration: "45 Mins"
+        duration: "45 Mins",
+        protocol: "The procedure begins with a gentle enzymatic exfoliation to break down the surface layer of dead, sun-damaged skin cells. We then apply a specialized de-tan pack rich in antioxidants and natural brightening agents. The process takes just 45 minutes and instantly revitalizes the skin, stripping away recent UV-induced darkening and restoring your natural, healthy skin tone."
     },
     "acne-removal": {
         id: "acne-removal",
@@ -65,7 +70,8 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1–2 Sessions",
         image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=800&q=80",
         price: "200.00",
-        duration: "60 Mins"
+        duration: "60 Mins",
+        protocol: "We begin with deep pore cleansing and a professional extraction process to safely remove comedones. Following this, a salicylic acid or customized anti-acne peel is applied to reduce sebum production and kill acne-causing bacteria. The session concludes with Blue LED light therapy, which effectively reduces inflammation and accelerates the skin's natural healing process, preventing future breakouts."
     },
     "open-pores": {
         id: "open-pores",
@@ -76,7 +82,8 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1–2 Sessions",
         image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80",
         price: "180.00",
-        duration: "45 Mins"
+        duration: "45 Mins",
+        protocol: "This treatment uses a combination of radiofrequency (RF) microneedling and specific astringent serums. The RF energy heats the deeper layers of the skin, stimulating collagen production which structurally tightens the skin around the pores. Over the next few weeks, the pores visibly shrink, and the skin's overall texture becomes significantly smoother and more refined."
     },
     "uneven-skin-tone": {
         id: "uneven-skin-tone",
@@ -87,7 +94,8 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1–2 Sessions",
         image: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=800&q=80",
         price: "220.00",
-        duration: "60 Mins"
+        duration: "60 Mins",
+        protocol: "A tailored cocktail of mild chemical exfoliants (like glycolic or lactic acid) and nourishing vitamins is applied to the skin to gently slough off the uneven top layer. This promotes rapid cell turnover. We follow this up with intensely hydrating serums to ensure the new skin layer is healthy and plump, resulting in a beautifully uniform and glowing complexion."
     },
     "blemishes-removal": {
         id: "blemishes-removal",
@@ -98,7 +106,8 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1–2 Sessions",
         image: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=800&q=80",
         price: "210.00",
-        duration: "60 Mins"
+        duration: "60 Mins",
+        protocol: "Targeting specific problem areas, we utilize a combination of laser therapy and targeted chemical peels. The laser energy breaks down the concentrated pigment in blemishes, which the body then naturally clears away. The peel ensures an even texture. Most blemishes fade significantly after the first session, revealing clearer, more confident skin."
     },
     "body-pigmentation": {
         id: "body-pigmentation",
@@ -109,7 +118,8 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1–2 Sessions",
         image: "https://images.unsplash.com/photo-1614735241165-6756e1df61ab?w=800&q=80",
         price: "350.00",
-        duration: "90 Mins"
+        duration: "90 Mins",
+        protocol: "Focusing on thicker skin areas like elbows, knees, or the neck, we apply a specially formulated body peel that is stronger than facial treatments. This safely lifts stubborn pigmentation without irritating the surrounding skin. We also use gentle laser therapy if needed, followed by a heavy moisturizing cream to repair the skin barrier and maintain the newly lightened tone."
     },
     "body-whitening": {
         id: "body-whitening",
@@ -120,7 +130,8 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1 Session (2 sessions recommended for enhanced results)",
         image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80",
         price: "400.00",
-        duration: "120 Mins"
+        duration: "120 Mins",
+        protocol: "A true spa-like experience. The protocol begins with a full-body dry brush and scrub to eliminate rough patches and improve circulation. Following the scrub, a luxurious, skin-brightening mask enriched with Vitamin C and botanical extracts is applied. You are then cocooned to allow maximum absorption. The treatment finishes with a massage using a radiant glow oil, leaving your entire body soft and luminous."
     },
     "intimate-whitening": {
         id: "intimate-whitening",
@@ -131,6 +142,7 @@ export const treatmentsData: Record<string, Treatment> = {
         sessions: "1–2 Sessions",
         image: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=800&q=80",
         price: "275.00",
-        duration: "60 Mins"
+        duration: "60 Mins",
+        protocol: "Conducted with the utmost privacy and care, this treatment uses exclusively formulated, highly sensitive-skin safe peels and gentle brightening serums. It specifically targets hyperpigmentation caused by friction or hormonal changes without disrupting the skin's natural pH. The results are progressive, safe, and visibly lightening over the recommended sessions."
     }
 };

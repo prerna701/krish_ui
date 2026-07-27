@@ -15,6 +15,7 @@ const SkinTreatment: React.FC = memo(() => {
     const treatment = useMemo(() => (id ? treatmentsData[id] : null), [id]);
 
     const [step, setStep] = useState(0);
+    const [activeTab, setActiveTab] = useState<'protocol' | 'benefits' | 'bestFor'>('protocol');
     const [selectedDate, setSelectedDate] = useState(15);
     const [selectedTime, setSelectedTime] = useState('10:30 AM');
 
@@ -64,9 +65,9 @@ const SkinTreatment: React.FC = memo(() => {
     // STEP 0: New Luxury Layout
     if (step === 0) {
         return (
-            <div className="min-h-screen bg-[#FDFBF7] pt-28 pb-20">
+            <div className="min-h-screen bg-[#FDFBF7] pt-20 pb-8">
                 {/* Breadcrumb & Navigation */}
-                <div className="mx-auto max-w-6xl px-6 lg:px-8 mb-8">
+                <div className="mx-auto max-w-6xl px-6 lg:px-8 mb-4">
                     <button
                         onClick={handleBack}
                         className="flex items-center text-[#8B7A66] hover:text-[#5D4634] transition-colors font-sans text-sm tracking-widest uppercase font-bold"
@@ -77,7 +78,7 @@ const SkinTreatment: React.FC = memo(() => {
                 </div>
 
                 {/* Hero Section */}
-                <div className="mx-auto max-w-6xl px-6 lg:px-8 mb-16">
+                <div className="mx-auto max-w-6xl px-6 lg:px-8 mb-8">
                     <div className="flex flex-col lg:flex-row gap-12 items-center">
                         <div className="w-full lg:w-1/2 space-y-6">
                             <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold text-[#3A2D23] leading-tight">
@@ -89,7 +90,7 @@ const SkinTreatment: React.FC = memo(() => {
                             </p>
                         </div>
                         <div className="w-full lg:w-1/2">
-                            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-2xl ring-1 ring-[#E7D8BF]">
+                            <div className="relative aspect-video max-h-[300px] w-full overflow-hidden rounded-3xl shadow-2xl ring-1 ring-[#E7D8BF]">
                                 <img 
                                     src={treatment.image} 
                                     alt={treatment.title}
@@ -100,62 +101,92 @@ const SkinTreatment: React.FC = memo(() => {
                     </div>
                 </div>
 
-                {/* Sessions Banner */}
-                <div className="bg-[#3A2D23] py-8 px-6 text-center shadow-inner mb-16">
-                    <p className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#D9A577] mb-2">Treatment Protocol</p>
-                    <h3 className="font-sans text-2xl sm:text-3xl font-semibold text-[#F2E9D8]">
-                        {treatment.sessions}
-                    </h3>
-                </div>
-
-                {/* Details Grid */}
-                <div className="mx-auto max-w-6xl px-6 lg:px-8 mb-24">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {/* Best For Card */}
-                        <div className="bg-white rounded-3xl p-10 shadow-lg border border-[#E7D8BF]">
-                            <div className="flex items-center mb-6">
-                                <span className="material-symbols-outlined text-3xl text-[#D9A577] mr-4">target</span>
-                                <h2 className="font-sans text-2xl font-bold text-[#3A2D23]">Best For</h2>
-                            </div>
-                            <ul className="space-y-4">
-                                {treatment.bestFor.map((item, idx) => (
-                                    <li key={idx} className="flex items-center text-[#5D4634]">
-                                        <span className="material-symbols-outlined text-[#D9A577] mr-3 text-sm">check_circle</span>
-                                        <span className="font-sans text-lg">{item}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                {/* Tabs Section */}
+                <div className="mx-auto max-w-6xl px-6 lg:px-8 mb-10 mt-6">
+                    <div className="flex flex-col md:flex-row gap-8 bg-white rounded-3xl p-8 shadow-xl border border-[#E7D8BF]">
+                        {/* Sidebar Tabs */}
+                        <div className="w-full md:w-1/3 flex flex-col gap-3 border-r-0 md:border-r border-[#E7D8BF] md:pr-8">
+                            <button 
+                                onClick={() => setActiveTab('protocol')}
+                                className={`text-left px-6 py-4 rounded-2xl font-sans text-lg font-bold transition-all ${activeTab === 'protocol' ? 'bg-[#3A2D23] text-[#D9A577]' : 'bg-[#FDFBF7] text-[#5D4634] hover:bg-[#F2E9D8]'}`}
+                            >
+                                Treatment Protocol
+                            </button>
+                            <button 
+                                onClick={() => setActiveTab('benefits')}
+                                className={`text-left px-6 py-4 rounded-2xl font-sans text-lg font-bold transition-all ${activeTab === 'benefits' ? 'bg-[#3A2D23] text-[#D9A577]' : 'bg-[#FDFBF7] text-[#5D4634] hover:bg-[#F2E9D8]'}`}
+                            >
+                                Key Benefits
+                            </button>
+                            <button 
+                                onClick={() => setActiveTab('bestFor')}
+                                className={`text-left px-6 py-4 rounded-2xl font-sans text-lg font-bold transition-all ${activeTab === 'bestFor' ? 'bg-[#3A2D23] text-[#D9A577]' : 'bg-[#FDFBF7] text-[#5D4634] hover:bg-[#F2E9D8]'}`}
+                            >
+                                Best For
+                            </button>
                         </div>
+                        
+                        {/* Tab Content */}
+                        <div className="w-full md:w-2/3 md:pl-4 flex flex-col justify-start min-h-[200px] max-h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
+                            {activeTab === 'protocol' && (
+                                <div className="animate-in fade-in slide-in-from-right-2 duration-500">
+                                    <div className="flex items-center mb-6">
+                                        <span className="material-symbols-outlined text-3xl text-[#D9A577] mr-4">description</span>
+                                        <h2 className="font-sans text-2xl font-bold text-[#3A2D23]">Treatment Protocol</h2>
+                                    </div>
+                                    <p className="font-sans text-lg text-[#5D4634] leading-relaxed">
+                                        {(treatment as any).protocol || 'Our professional treatment protocol ensures maximum results and safety tailored specifically for your skin needs.'}
+                                    </p>
+                                    <div className="mt-6 inline-block bg-[#F2E9D8] rounded-xl px-4 py-2">
+                                        <span className="font-sans font-bold text-[#3A2D23] text-sm uppercase tracking-wider">Sessions: {treatment.sessions}</span>
+                                    </div>
+                                </div>
+                            )}
 
-                        {/* Benefits Card */}
-                        <div className="bg-white rounded-3xl p-10 shadow-lg border border-[#E7D8BF]">
-                            <div className="flex items-center mb-6">
-                                <span className="material-symbols-outlined text-3xl text-[#D9A577] mr-4">auto_awesome</span>
-                                <h2 className="font-sans text-2xl font-bold text-[#3A2D23]">Key Benefits</h2>
-                            </div>
-                            <ul className="space-y-4">
-                                {treatment.benefits.map((item, idx) => (
-                                    <li key={idx} className="flex items-center text-[#5D4634]">
-                                        <span className="material-symbols-outlined text-[#D9A577] mr-3 text-sm">star</span>
-                                        <span className="font-sans text-lg">{item}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                            {activeTab === 'benefits' && (
+                                <div className="animate-in fade-in slide-in-from-right-2 duration-500">
+                                    <div className="flex items-center mb-6">
+                                        <span className="material-symbols-outlined text-3xl text-[#D9A577] mr-4">auto_awesome</span>
+                                        <h2 className="font-sans text-2xl font-bold text-[#3A2D23]">Key Benefits</h2>
+                                    </div>
+                                    <ul className="space-y-4">
+                                        {treatment.benefits.map((item, idx) => (
+                                            <li key={idx} className="flex items-center text-[#5D4634]">
+                                                <span className="material-symbols-outlined text-[#D9A577] mr-3 text-sm">star</span>
+                                                <span className="font-sans text-lg">{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            {activeTab === 'bestFor' && (
+                                <div className="animate-in fade-in slide-in-from-right-2 duration-500">
+                                    <div className="flex items-center mb-6">
+                                        <span className="material-symbols-outlined text-3xl text-[#D9A577] mr-4">target</span>
+                                        <h2 className="font-sans text-2xl font-bold text-[#3A2D23]">Best For</h2>
+                                    </div>
+                                    <ul className="space-y-4">
+                                        {treatment.bestFor.map((item, idx) => (
+                                            <li key={idx} className="flex items-center text-[#5D4634]">
+                                                <span className="material-symbols-outlined text-[#D9A577] mr-3 text-sm">check_circle</span>
+                                                <span className="font-sans text-lg">{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
 
                 {/* Results Section */}
-                <div className="mb-24">
-                    <div className="text-center mb-8 px-4">
-                        <h2 className="font-sans text-3xl md:text-4xl font-bold text-[#3A2D23]">Transformative Results</h2>
-                        <p className="font-sans text-xl italic text-[#8B7A66] mt-3">See the difference our {treatment.title.toLowerCase()} makes.</p>
-                    </div>
-                    <BeforeAfter onViewAll={() => navigate('/results')} />
+                <div className="mb-10">
+                    <BeforeAfter miniHeader={true} onViewAll={() => navigate('/results')} />
                 </div>
 
                 {/* Client Review Section */}
-                <div className="mx-auto max-w-4xl px-6 lg:px-8 mb-24">
+                <div className="mx-auto max-w-4xl px-6 lg:px-8 mb-12">
                     <div className="relative bg-[#F2E9D8] rounded-3xl p-10 md:p-14 text-center shadow-md">
                         <span className="absolute top-6 left-1/2 -translate-x-1/2 text-6xl text-[#D9A577]/30 font-sans leading-none">"</span>
                         <p className="relative z-10 font-sans text-2xl md:text-3xl italic text-[#3A2D23] leading-relaxed mt-4">
@@ -172,15 +203,30 @@ const SkinTreatment: React.FC = memo(() => {
                     </div>
                 </div>
 
-                {/* Call to Action - Launching the booking wizard */}
-                <div className="text-center px-4">
-                    <p className="text-[#8B7A66] mb-6 font-sans text-xl italic">Ready for your consultation?</p>
-                    <GlossyButton
-                        onClick={handleStepOne}
-                        className="w-full sm:w-auto"
-                    >
-                        Book Consultation
-                    </GlossyButton>
+                {/* Premium Book Consultation Section */}
+                <div className="mx-auto max-w-5xl px-6 lg:px-8 mb-10">
+                    <div className="relative overflow-hidden bg-[#3A2D23] rounded-[2.5rem] p-10 md:p-16 flex flex-col md:flex-row items-center justify-between shadow-2xl">
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-[#D9A577] rounded-full blur-[100px] opacity-20 -mr-20 -mt-20"></div>
+                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#D9A577] rounded-full blur-[100px] opacity-20 -ml-20 -mb-20"></div>
+                        
+                        <div className="relative z-10 w-full md:w-3/5 mb-8 md:mb-0 text-center md:text-left">
+                            <h2 className="font-sans text-3xl md:text-5xl font-bold text-[#FDFBF7] mb-4 leading-tight">
+                                Ready to transform your skin?
+                            </h2>
+                            <p className="font-sans text-lg text-[#E7D8BF] opacity-90 max-w-lg">
+                                Schedule your expert consultation today and discover the perfect treatment plan tailored for you.
+                            </p>
+                        </div>
+                        
+                        <div className="relative z-10 w-full md:w-auto flex justify-center md:justify-end">
+                            <GlossyButton
+                                onClick={handleStepOne}
+                                className="w-full sm:w-auto min-w-[220px] shadow-[0_10px_40px_rgba(217,165,119,0.3)] !bg-[#D9A577] hover:!bg-[#c28d5e] !text-[#3A2D23]"
+                            >
+                                Book Consultation
+                            </GlossyButton>
+                        </div>
+                    </div>
                 </div>
             </div>
         );

@@ -4,9 +4,10 @@ import { useBeforeAfterCases } from '../../hooks/useBeforeAfterCases';
 
 interface BeforeAfterProps {
     onViewAll?: () => void;
+    miniHeader?: boolean;
 }
 
-const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll }) => {
+const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll, miniHeader }) => {
     const { cases, loading } = useBeforeAfterCases();
     const [showAll, setShowAll] = useState(false);
     const [activeCategory, setActiveCategory] = useState<string>('All');
@@ -33,15 +34,23 @@ const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll }) => {
     };
 
     return (
-        <section className="w-full bg-gradient-to-br from-[#f4ebdf] via-[#e9d9c0] to-[#d8a87c] px-6 py-16 sm:py-20 lg:py-24">
+        <section className={`w-full bg-gradient-to-br from-[#f4ebdf] via-[#e9d9c0] to-[#d8a87c] px-6 ${miniHeader ? 'py-8' : 'py-16 sm:py-20 lg:py-24'}`}>
             <div className="mx-auto flex max-w-7xl flex-col items-center">
-                <div className="mb-10 max-w-2xl text-center">
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-[#7a4b24]">Transformations</p>
-                    <h2 className="text-3xl font-bold text-[#111111] sm:text-4xl">Before &amp; After results</h2>
-                    <p className="mt-3 text-sm leading-7 text-[#4b4b4b] sm:text-base">
-                        Browse real outcomes by treatment category and explore how each case was documented.
-                    </p>
-                </div>
+                {!miniHeader ? (
+                    <div className="mb-10 max-w-2xl text-center">
+                        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-[#7a4b24]">Transformations</p>
+                        <h2 className="text-3xl font-bold text-[#111111] sm:text-4xl">Before &amp; After results</h2>
+                        <p className="mt-3 text-sm leading-7 text-[#4b4b4b] sm:text-base">
+                            Browse real outcomes by treatment category and explore how each case was documented.
+                        </p>
+                    </div>
+                ) : (
+                    <div className="mb-6 w-full text-center flex items-center justify-center gap-4">
+                        <span className="h-px flex-1 max-w-[60px] bg-[#7a4b24]/30"></span>
+                        <h2 className="text-lg sm:text-xl font-bold text-[#111111] uppercase tracking-[0.2em]">Transformations</h2>
+                        <span className="h-px flex-1 max-w-[60px] bg-[#7a4b24]/30"></span>
+                    </div>
+                )}
 
                 {categories.length > 1 && (
                     <div className="mb-10 flex w-full max-w-xs flex-col items-center gap-3">
