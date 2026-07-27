@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { apiClient } from '../services/apiClient';
-import { BeforeAfterCase } from '../types';
+import type { BeforeAfterCase } from '../types';
+import { fetchBeforeAfterCases } from '../services/beforeAfterService';
 
 export const useBeforeAfterCases = () => {
     const [cases, setCases] = useState<BeforeAfterCase[]>([]);
@@ -9,14 +9,15 @@ export const useBeforeAfterCases = () => {
     useEffect(() => {
         const fetchCases = async () => {
             try {
-                const data = await apiClient.getBeforeAfterCases();
+                const data = await fetchBeforeAfterCases();
                 setCases(data);
             } catch (error) {
-                console.error("Failed to fetch cases", error);
+                console.error('Failed to fetch cases', error);
             } finally {
                 setLoading(false);
             }
         };
+
         fetchCases();
     }, []);
 

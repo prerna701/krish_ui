@@ -1,5 +1,6 @@
 export interface BeforeAfterCase {
     _id?: string;
+    category: string;
     label: string;
     before: string;
     after: string;

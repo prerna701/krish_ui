@@ -1,10 +1,13 @@
+import { getStoredAdminSession } from '../utils/adminAuth';
+
 const BASE_URL = import.meta.env.VITE_BACKEND_DOMAIN ? `${import.meta.env.VITE_BACKEND_DOMAIN}/v1` : 'http://localhost:7000/v1';
 
 /**
  * Helper to get headers, automatically attaching the auth token if available.
  */
 const getHeaders = (isFormData = false) => {
-    const token = localStorage.getItem('adminToken');
+    const session = getStoredAdminSession();
+    const token = session?.token || localStorage.getItem('adminToken');
     const headers: HeadersInit = {};
     
     if (!isFormData) {
