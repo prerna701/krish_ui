@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import AuthLayout from '../layouts/AuthLayout';
 import AdminLayout from '../layouts/AdminLayout';
+import AdminDashboard from '../pages/AdminDashboard';
 import Home from '../pages/Home';
 import TreatmentsList from '../pages/TreatmentsList';
 import SkinTreatment from '../pages/SkinTreatment';
@@ -39,7 +40,7 @@ const AppRouter = () => {
 
             {/* Admin Routes */}
             <Route element={<AdminLayout />}>
-                {/* <Route path="/admin" element={<AdminDashboard />} /> */}
+                <Route path="/admin" element={<AdminDashboard />} />
             </Route>
         </Routes>
         </>

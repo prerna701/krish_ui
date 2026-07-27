@@ -1,56 +1,18 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import GlossyButton from './GlossyButton';
-
-const cases = [
-    {
-        label: "Acne Treatment",
-        before: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80",
-        after: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&q=80",
-    },
-    {
-        label: "Skin Brightening",
-        before: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&q=80",
-        after: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=400&q=80",
-    },
-    {
-        label: "Anti-Aging",
-        before: "https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=400&q=80",
-        after: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=80",
-    },
-    {
-        label: "Scar Removal",
-        before: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80",
-        after: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
-    },
-    {
-        label: "Pigmentation",
-        before: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80",
-        after: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80",
-    },
-    {
-        label: "Pore Minimizing",
-        before: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&q=80",
-        after: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&q=80",
-    },
-    {
-        label: "Fine Lines",
-        before: "https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400&q=80",
-        after: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
-    },
-    {
-        label: "Texture Improvement",
-        before: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&q=80",
-        after: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&q=80",
-    }
-];
+import { useBeforeAfterCases } from '../../hooks/useBeforeAfterCases';
 
 interface BeforeAfterProps {
     onViewAll?: () => void;
 }
 
 const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll }) => {
+    const { cases, loading } = useBeforeAfterCases();
     const [showAll, setShowAll] = useState(false);
-    const displayedCases = showAll ? cases : cases.slice(0, 6);
+
+    const displayedCases = useMemo(() => {
+        return showAll ? cases : cases.slice(0, 6);
+    }, [cases, showAll]);
 
     const handleViewAll = () => {
         if (onViewAll && !showAll) {
@@ -71,7 +33,10 @@ const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll }) => {
             </p>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "center", maxWidth: 1100, margin: "0 auto" }}>
-                {displayedCases.map(({ label, before, after }) => (
+                {loading ? (
+                    <div style={{ textAlign: "center", padding: "40px", color: "#555" }}>Loading...</div>
+                ) : (
+                    displayedCases.map(({ label, before, after }) => (
                     <div
                         key={label}
                         className="animate-fade-in-up"
@@ -106,7 +71,7 @@ const BeforeAfter: React.FC<BeforeAfterProps> = ({ onViewAll }) => {
                             </div>
                         </div>
                     </div>
-                ))}
+                )))}
             </div>
 
             {/* View All Button */}
