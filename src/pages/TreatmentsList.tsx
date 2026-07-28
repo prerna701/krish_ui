@@ -33,8 +33,8 @@ const TreatmentsList: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {treatments.map((treatment) => (
                         <div
-                            key={treatment._id}
-                            onClick={() => navigate(`/treatment/${treatment.slug || treatment._id}`)}
+                            key={treatment._id || treatment.id || treatment.slug}
+                            onClick={() => navigate(`/treatment/${treatment.slug || treatment.id || treatment._id}`)}
                             className="group cursor-pointer bg-white rounded-3xl overflow-hidden shadow-lg border border-[#E7D8BF] transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl flex flex-col"
                         >
                             {/* Image Container */}

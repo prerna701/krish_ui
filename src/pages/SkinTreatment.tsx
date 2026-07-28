@@ -7,6 +7,7 @@ import BeforeAfter from '../components/ui/BeforeAfter';
 import GlossyButton from '../components/ui/GlossyButton';
 import { apiClient } from '../services/apiClient';
 import { Treatment } from '../types';
+import { treatmentsData } from '../data/treatmentsData';
 
 const SkinTreatment: React.FC = memo(() => {
     const { id } = useParams<{ id: string }>();
@@ -23,7 +24,7 @@ const SkinTreatment: React.FC = memo(() => {
             .then(data => setTreatment(data))
             .catch(err => {
                 console.error(err);
-                setTreatment(null);
+                setTreatment(treatmentsData[id] ?? null);
             })
             .finally(() => setLoading(false));
     }, [id]);
