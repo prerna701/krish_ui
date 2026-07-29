@@ -1,35 +1,28 @@
-import React, { useState } from 'react';
-
-interface FAQItem {
-  question: string;
-  answer: string;
-}
-
-const faqData: FAQItem[] = [
-  {
-    question: "Who will treat my skin condition at De Royal Core?",
-    answer: "At De Royal Core, all treatments are performed or supervised by PGI-qualified dermatologists with extensive experience in medical and aesthetic dermatology."
-  },
-  {
-    question: "Is De Royal Core a specialised dermatology clinic in Mohali?",
-    answer: "Yes. Ziva is a dedicated dermatology and laser skin clinic in Mohali, offering evidence-based treatment for skin, hair, and nail conditions using world-class technology."
-  },
-  {
-    question: "Are laser treatments performed at the clinic safe?",
-    answer: "Absolutely. We use US-FDA approved laser technologies. Our procedures are non-invasive, safe for all skin types, and performed under strict medical protocols."
-  },
-  {
-    question: "Can I consult a dermatologist for both skin and hair problems?",
-    answer: "Yes, our experts specialize in both Trichology (hair) and Dermatology (skin). We provide comprehensive solutions for hair loss, scalp issues, and various skin diseases."
-  },
-  {
-    question: "Is consultation necessary before treatment?",
-    answer: "Yes, we believe in a customized approach. A prior consultation allows our doctors to analyze your skin type and concerns to recommend the most effective treatment plan."
-  }
-];
+import React, { useEffect, useState } from 'react';
+import { getFaqs, type FAQItem } from '../../services/faqService';
 
 const FAQSection: React.FC = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(1); // Defaulting second item open as per your image
+  const [faqData, setFaqData] = useState<FAQItem[]>([]);
+  const [openIndex, setOpenIndex] = useState<number | null>(1);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const loadFaqs = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const response = await getFaqs(1, 10);
+        setFaqData(response.data || []);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Unable to load FAQs');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadFaqs();
+  }, []);
 
   const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -49,12 +42,24 @@ const FAQSection: React.FC = () => {
 
         {/* Accordion Container */}
         <div className="space-y-3">
-          {faqData.map((item, index) => {
+          {isLoading && (
+            <div className="rounded-lg border border-primary/10 bg-white/80 p-4 text-center text-sm text-slate-700">
+              Loading FAQs...
+            </div>
+          )}
+
+          {!isLoading && error && (
+            <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700">
+              {error}
+            </div>
+          )}
+
+          {!isLoading && !error && faqData.map((item, index) => {
             const isOpen = openIndex === index;
 
             return (
               <div
-                key={index}
+                key={item.id || `${item.question}-${index}`}
                 className="overflow-hidden border border-primary/10 rounded-lg transition-all duration-300"
               >
                 {/* Question Header */}

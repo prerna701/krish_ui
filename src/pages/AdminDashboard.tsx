@@ -4,6 +4,7 @@ import { BeforeAfterCase } from '../types';
 import { clearAdminSession, getStoredAdminSession, resolveAdminRole, saveAdminSession } from '../utils/adminAuth';
 import { normalizeBeforeAfterCases } from '../services/beforeAfterService';
 import { AdminTreatments } from '../components/admin/AdminTreatments';
+import AdminFaqs from '../components/admin/AdminFaqs';
 
 interface CaseForm {
     id: number;
@@ -260,12 +261,21 @@ const AdminDashboard: React.FC = () => {
                                 <h3 className="text-xl font-bold text-gray-800">Treatments</h3>
                                 <p className="text-sm text-gray-500 mt-2">Manage clinic treatments and protocols.</p>
                             </div>
+                            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-center items-center text-center cursor-pointer hover:shadow-md transition-shadow" onClick={() => setActiveTab('faqs')}>
+                                <span className="material-symbols-outlined text-4xl text-[#D9A577] mb-3">quiz</span>
+                                <h3 className="text-xl font-bold text-gray-800">FAQs</h3>
+                                <p className="text-sm text-gray-500 mt-2">Manage public FAQs for the website.</p>
+                            </div>
                         </div>
                     </div>
                 )}
                 
                 {activeTab === 'treatments' && (
                     <AdminTreatments />
+                )}
+
+                {activeTab === 'faqs' && (
+                    <AdminFaqs />
                 )}
 
                 {activeTab === 'before-after' && (
